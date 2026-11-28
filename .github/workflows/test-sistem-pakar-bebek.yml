@@ -138,3 +138,24 @@ jobs:
             http://127.0.0.1:8000/)
           test "$status" = "400"
           grep -q "Permintaan tidak valid" /tmp/bebek-bad-csrf.html
+
+      - name: Test SQL-like symptom input is rejected by allowlist
+        run: |
+          token=$(grep -o 'name="csrf_token" value="[^"]*"' /tmp/bebek-get.html | sed 's/.*value="//;s/"$//')
+          status=$(curl --silent --show-error --output /tmp/bebek-sqli.html --write-out "%{http_code}" \
+            --cookie /tmp/bebek-cookies.txt \
+            --data-urlencode "csrf_token=$token" \
+            --data-urlencode "symptoms[]=G001 OR 1=1" \
+            http://127.0.0.1:8000/)
+          test "$status" = "200"
+          grep -q "Pilih minimal satu gejala yang tersedia" /tmp/bebek-sqli.html
+          ! grep -q "Hasil pencocokan aturan" /tmp/bebek-sqli.html
+
+      - name: Test HTML payload is escaped before rendering
+        env:
+          MYSQL_PWD: test-root-password
+        run: |
+          mysql --host=127.0.0.1 --user=root dbbebek_modern -e "UPDATE gejala SET nm_gejala=CONCAT(CHAR(60),'script',CHAR(62),'alert(1)',CHAR(60),'/', 'script',CHAR(62)) WHERE kd_gejala='G042';"
+          curl --silent --show-error --fail --cookie /tmp/bebek-cookies.txt http://127.0.0.1:8000/ > /tmp/bebek-xss.html
+          grep -Fq '&lt;script&gt;alert(1)&lt;/script&gt;' /tmp/bebek-xss.html
+          ! grep -Fq '<script>alert(1)</script>' /tmp/bebek-xss.html
