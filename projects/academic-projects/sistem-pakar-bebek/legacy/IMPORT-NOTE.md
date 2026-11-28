@@ -1,12 +1,16 @@
 # Legacy source archive
 
-The original project archive is stored here as **SistemPakarBebek-original.zip** and preserved unchanged as the source-of-truth copy supplied by the project owner.
+The original archive **SistemPakarBebek-original.zip** is preserved unchanged in this directory. Its contents have also been extracted into `SistemPakarBebek/` for browsing and inspection.
 
-## Contents verified from the archive
+## Extraction verification
 
-The ZIP contains 23 entries under `SistemPakarBebek/`: PHP application pages for patient registration, consultation, symptom and disease listings, result analysis, shared PHP includes, HTML/CSS, the original `dbbebek.sql` dump, and image assets.
+The GitHub directory listing confirms all **23 original entries** are present:
 
-The archive remains a ZIP to preserve provenance. Individual files have not yet been expanded into this Git directory.
+- 14 files in the project root (PHP pages, HTML, CSS, and SQL)
+- 3 PHP helper files in `librari/`
+- 6 files in `img/` (5 image assets and the original `Thumbs.db`)
+
+The original ZIP remains alongside the extracted folder as an untouched archive copy.
 
 ## Legacy compatibility and security
 
@@ -14,4 +18,4 @@ The historical application uses the removed PHP `mysql_*` API and an old MySQL s
 
 The SQL dump includes obsolete demo credentials and test data. Do not import it into a public or production database, reuse its credentials, or expose the legacy application to the internet. For local study, work from a separate sanitized database copy.
 
-The maintained demonstration is in `../modern/`. It is a separate modernization track and does not replace or rewrite the original archive.
+The maintained demonstration is in `../modern/`. It is a separate modernization track and does not replace or rewrite the original source.
