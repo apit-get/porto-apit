@@ -92,6 +92,14 @@ jobs:
           grep -qi '^Set-Cookie:.*HttpOnly' /tmp/bebek-headers.txt
           grep -qi '^Set-Cookie:.*SameSite=Lax' /tmp/bebek-headers.txt
 
+      - name: Install Playwright browser
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Test responsive UI in mobile and desktop browsers
+        run: node projects/academic-projects/sistem-pakar-bebek/modern/ui-smoke-test.mjs
+
       - name: Test symptom analysis POST
         run: |
           token=$(grep -o 'name="csrf_token" value="[^"]*"' /tmp/bebek-get.html | sed 's/.*value="//;s/"$//')
