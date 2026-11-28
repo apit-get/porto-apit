@@ -1,28 +1,61 @@
 # Sistem Pakar Diagnosa Penyakit Bebek
 
-**Academic project — legacy coursework and modernization track**
+**Academic project · Legacy preservation + PHP modernization**
 
-Based on the college project ZIP supplied by the owner. The original application is legacy PHP using the removed `mysql_*` extension and a MySQL database named `dbbebek`.
+Project akademik untuk pencocokan gejala penyakit bebek berdasarkan basis pengetahuan (relasi penyakit–gejala). Repository ini memisahkan arsip historis dari implementasi modern agar perubahan tidak menghapus jejak source asli.
 
-## Project tracks
-- `legacy/`: preservation area for the original coursework files. See `legacy/IMPORT-NOTE.md` for the upload status.
-- `modern/`: separate PHP 8+ / PDO modernization demo.
+## Struktur
 
-## Original application scope
-The supplied source describes a duck-disease expert system. Users register basic identity details, answer YES/NO symptom questions, and view a disease analysis. The supplied SQL dump contains disease, symptom, and disease-symptom relation tables.
+```text
+sistem-pakar-bebek/
+├── README.md
+├── legacy/
+│   ├── SistemPakarBebek-original.zip
+│   └── IMPORT-NOTE.md
+└── modern/
+    ├── index.php
+    ├── style.css
+    ├── config.example.php
+    └── .gitignore
+```
 
-## Modernization status
-The modern folder is a demonstration, not a clinically validated diagnostic product. Its matching output is a rule-overlap score based on disease-symptom relations, not a statistically validated probability. Veterinary assessment is required before treatment decisions.
+## Jalur project
 
-## Run locally
-1. Install PHP 8.1+ and MySQL/MariaDB.
-2. Upload/extract the original ZIP into `legacy/` as documented in `legacy/IMPORT-NOTE.md`.
-3. Review the original SQL dump and import a sanitized copy into a local database.
-4. Copy `modern/config.example.php` to `modern/config.php` and set local DB credentials.
-5. From this directory run: `php -S 127.0.0.1:8000 -t modern`.
-6. Open `http://127.0.0.1:8000`.
+### 1. Legacy — arsip asli
 
-Do not deploy with default credentials or expose database configuration. The historical dump contains obsolete demo credentials and test data. Use HTTPS, least-privilege DB accounts, input validation, and backups.
+Arsip ZIP berisi 23 entri: halaman PHP, HTML, CSS, helper PHP, dump SQL, dan aset gambar. Arsip disimpan apa adanya untuk menjaga provenance. Source lama menggunakan API PHP `mysql_*` yang sudah dihapus dari PHP modern, sehingga aplikasi lama tidak akan berjalan tanpa migrasi.
+
+### 2. Modern — demo PHP 8+ dan PDO
+
+Implementasi terpisah dengan koneksi database PDO, konfigurasi lokal, daftar dan pemilihan gejala, pencocokan relasi penyakit–gejala, pengurutan hasil berdasarkan jumlah gejala yang cocok, serta tampilan responsif.
+
+**Interpretasi skor:** persentase overlap dihitung sebagai jumlah relasi gejala penyakit yang cocok dibagi total relasi gejala penyakit tersebut. Ini hanya skor pencocokan aturan sederhana, bukan probabilitas, validasi ilmiah, atau diagnosis veteriner.
+
+## Menjalankan demo modern
+
+Prasyarat: PHP 8.1+, ekstensi PDO MySQL, dan MySQL/MariaDB.
+
+1. Siapkan database lokal bernama `dbbebek` dengan tabel `gejala`, `penyakit`, dan `relasi` sesuai kolom yang dipakai query.
+2. Jangan mengimpor dump historis ke server publik. Periksa dan sanitasi kredensial serta data uji terlebih dahulu.
+3. Salin `modern/config.example.php` menjadi `modern/config.php`.
+4. Isi DSN, username, dan password database lokal di `config.php`.
+5. Dari folder project jalankan:
+
+   ```bash
+   php -S 127.0.0.1:8000 -t modern
+   ```
+
+6. Buka `http://127.0.0.1:8000`.
+
+File `config.php` tidak boleh di-commit. Untuk penggunaan nyata, tambahkan CSRF protection, validasi input lebih ketat, logging, dan pengujian.
+
+## Batasan dan validasi
+
+- Demo membutuhkan database dengan skema yang sesuai query di `modern/index.php`.
+- Koneksi dan query belum diuji terhadap instance MySQL aktual dalam sesi ini.
+- Belum ada validasi aturan oleh dokter hewan.
+- Jangan gunakan hasil demo untuk menentukan pengobatan atau menggantikan pemeriksaan dokter hewan.
 
 ## Provenance
-The original ZIP contains 23 entries (PHP, HTML, CSS, SQL, and image assets). The exact ZIP and all original files have **not yet been committed**. The import note records the remaining upload step. The original source must be preserved unchanged; the modern implementation must remain clearly identified as a modernization.
+
+Arsip asli yang diberikan pemilik project disimpan di `legacy/SistemPakarBebek-original.zip`. Modernisasi berada di folder `modern/` dan tidak mengubah arsip tersebut. Lihat `legacy/IMPORT-NOTE.md` untuk catatan kompatibilitas dan keamanan.
