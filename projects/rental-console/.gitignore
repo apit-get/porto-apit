@@ -1,0 +1,8 @@
+# Local environment
+.env
+.env.*
+!.env.example
+config.local.php
+*.log
+.DS_Store
+Thumbs.db
