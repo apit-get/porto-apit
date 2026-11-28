@@ -91,7 +91,7 @@ jobs:
           grep -qi '^X-Frame-Options: DENY' /tmp/bebek-headers.txt
           grep -qi '^Content-Security-Policy:' /tmp/bebek-headers.txt
           grep -qi 'httponly' /tmp/bebek-cookies.txt
-          grep -qi 'samesite=lax' /tmp/bebek-cookies.txt
+          grep -qi '^Set-Cookie:.*SameSite=Lax' /tmp/bebek-headers.txt
 
       - name: Test symptom analysis POST
         run: |
