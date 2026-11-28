@@ -86,6 +86,12 @@ jobs:
             exit 1
           fi
           grep -q 'name="csrf_token"' /tmp/bebek-get.html
+          curl --silent --show-error --dump-header /tmp/bebek-headers.txt --output /dev/null --cookie-jar /tmp/bebek-cookies.txt http://127.0.0.1:8000/
+          grep -qi '^X-Content-Type-Options: nosniff' /tmp/bebek-headers.txt
+          grep -qi '^X-Frame-Options: DENY' /tmp/bebek-headers.txt
+          grep -qi '^Content-Security-Policy:' /tmp/bebek-headers.txt
+          grep -qi 'httponly' /tmp/bebek-cookies.txt
+          grep -qi 'samesite=lax' /tmp/bebek-cookies.txt
 
       - name: Test symptom analysis POST
         run: |
