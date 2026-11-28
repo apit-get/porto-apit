@@ -1,19 +1,17 @@
-# Legacy source archive — import status
+# Legacy source archive
 
-Original upload supplied by the project owner:
-`SistemPakarBebek-20261128T175559Z-1-001.zip`
+The original project archive is stored here as **SistemPakarBebek-original.zip** and preserved unchanged as the source-of-truth copy supplied by the project owner.
 
-The ZIP contains 23 entries: PHP source, HTML pages, CSS, image assets, and the original `dbbebek.sql`.
+## Contents verified from the archive
 
-## Important status
-The original ZIP and its 23 entries are **not yet committed to this repository**. The available GitHub connection supports creating text files and Git objects, but does not provide a direct binary upload from the conversation's local attachment. The archive must be uploaded through GitHub's web interface or a local authenticated Git client.
+The ZIP contains 23 entries under `SistemPakarBebek/`: PHP application pages for patient registration, consultation, symptom and disease listings, result analysis, shared PHP includes, HTML/CSS, the original `dbbebek.sql` dump, and image assets.
 
-Upload the ZIP unchanged to this directory as:
-`SistemPakarBebek-original.zip`
+The archive remains a ZIP to preserve provenance. Individual files have not yet been expanded into this Git directory.
 
-Then extract it into this `legacy/` directory (preserve the original `SistemPakarBebek/` folder hierarchy). Do not replace the original files with reconstructed copies.
+## Legacy compatibility and security
 
-## Security review
-The original SQL dump includes obsolete demo credentials (admin/admin), test records, and legacy MySQL/MyISAM structures. Treat it as historical coursework only. Never deploy it as-is or expose the original credentials. Create a separate sanitized database copy for local testing.
+The historical application uses the removed PHP `mysql_*` API and an old MySQL schema. It is not expected to run unchanged on current PHP versions.
 
-The modern implementation lives in `../modern/` and is intentionally separate from the legacy coursework.
+The SQL dump includes obsolete demo credentials and test data. Do not import it into a public or production database, reuse its credentials, or expose the legacy application to the internet. For local study, work from a separate sanitized database copy.
+
+The maintained demonstration is in `../modern/`. It is a separate modernization track and does not replace or rewrite the original archive.
