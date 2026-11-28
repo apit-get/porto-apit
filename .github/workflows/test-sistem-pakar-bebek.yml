@@ -1,0 +1,95 @@
+name: Test Sistem Pakar Bebek
+
+on:
+  push:
+    paths:
+      - "projects/academic-projects/sistem-pakar-bebek/**"
+      - ".github/workflows/test-sistem-pakar-bebek.yml"
+  pull_request:
+    paths:
+      - "projects/academic-projects/sistem-pakar-bebek/**"
+      - ".github/workflows/test-sistem-pakar-bebek.yml"
+  workflow_dispatch:
+
+jobs:
+  php-mysql-smoke-test:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: test-root-password
+          MYSQL_DATABASE: dbbebek_modern
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -ptest-root-password"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo_mysql
+          coverage: none
+
+      - name: Validate PHP syntax
+        run: php -l projects/academic-projects/sistem-pakar-bebek/modern/index.php
+
+      - name: Import sanitized knowledge base
+        env:
+          MYSQL_PWD: test-root-password
+        run: mysql --host=127.0.0.1 --user=root dbbebek_modern < projects/academic-projects/sistem-pakar-bebek/modern/schema.sql
+
+      - name: Verify imported record counts
+        env:
+          MYSQL_PWD: test-root-password
+        run: |
+          counts=$(mysql --batch --skip-column-names --host=127.0.0.1 --user=root dbbebek_modern -e "SELECT (SELECT COUNT(*) FROM gejala), (SELECT COUNT(*) FROM penyakit), (SELECT COUNT(*) FROM relasi);")
+          echo "Imported counts: $counts"
+          test "$counts" = "$(printf '42\t14\t110')"
+
+      - name: Create isolated app database user
+        env:
+          MYSQL_PWD: test-root-password
+        run: |
+          mysql --host=127.0.0.1 --user=root -e "CREATE USER 'duck_app'@'127.0.0.1' IDENTIFIED BY 'test-app-password'; GRANT SELECT ON dbbebek_modern.* TO 'duck_app'@'127.0.0.1';"
+          cat > projects/academic-projects/sistem-pakar-bebek/modern/config.php <<'PHP'
+          <?php
+          return [
+              'dsn' => 'mysql:host=127.0.0.1;dbname=dbbebek_modern;charset=utf8mb4',
+              'username' => 'duck_app',
+              'password' => 'test-app-password',
+          ];
+          PHP
+
+      - name: Start PHP development server
+        run: |
+          php -S 127.0.0.1:8000 -t projects/academic-projects/sistem-pakar-bebek/modern > /tmp/bebek-php.log 2>&1 &
+          for attempt in $(seq 1 20); do
+            if curl --silent --fail http://127.0.0.1:8000/ > /tmp/bebek-get.html; then
+              break
+            fi
+            sleep 1
+          done
+          grep -q "Sistem Pakar Diagnosa Penyakit Bebek" /tmp/bebek-get.html
+          grep -q 'name="csrf_token"' /tmp/bebek-get.html
+
+      - name: Test symptom analysis POST
+        run: |
+          token=$(grep -o 'name="csrf_token" value="[^"]*"' /tmp/bebek-get.html | sed 's/.*value="//;s/"$//')
+          test -n "$token"
+          curl --silent --show-error --fail \
+            --cookie-jar /tmp/bebek-cookies.txt \
+            --cookie /tmp/bebek-cookies.txt \
+            --data-urlencode "csrf_token=$token" \
+            --data-urlencode "symptoms[]=G001" \
+            http://127.0.0.1:8000/ > /tmp/bebek-post.html
+          grep -q "Hasil pencocokan aturan" /tmp/bebek-post.html
+          grep -q "overlap" /tmp/bebek-post.html
