@@ -2,7 +2,7 @@
 
 **Academic project · Legacy preservation + PHP modernization**
 
-Project akademik untuk pencocokan gejala penyakit bebek berdasarkan basis pengetahuan (relasi penyakit–gejala). Repository ini memisahkan arsip historis dari implementasi modern agar perubahan tidak menghapus jejak source asli.
+Project akademik untuk pencocokan gejala penyakit bebek berdasarkan basis pengetahuan (relasi penyakit–gejala). Repository memisahkan source historis dari implementasi modern agar perubahan tidak menghapus jejak source asli.
 
 ## Struktur
 
@@ -11,11 +11,13 @@ sistem-pakar-bebek/
 ├── README.md
 ├── legacy/
 │   ├── SistemPakarBebek-original.zip
+│   ├── SistemPakarBebek/       # 23 entri hasil ekstraksi
 │   └── IMPORT-NOTE.md
 └── modern/
     ├── index.php
     ├── style.css
     ├── config.example.php
+    ├── schema.sql              # skema dan data pengetahuan yang disanitasi
     └── .gitignore
 ```
 
@@ -23,22 +25,22 @@ sistem-pakar-bebek/
 
 ### 1. Legacy — arsip asli
 
-Arsip ZIP berisi 23 entri: halaman PHP, HTML, CSS, helper PHP, dump SQL, dan aset gambar. Arsip disimpan apa adanya untuk menjaga provenance. Source lama menggunakan API PHP `mysql_*` yang sudah dihapus dari PHP modern, sehingga aplikasi lama tidak akan berjalan tanpa migrasi.
+ZIP asli dipertahankan apa adanya dan diekstrak untuk inspeksi. Source lama menggunakan API PHP `mysql_*` yang sudah dihapus dari PHP modern. Audit menemukan query SQL yang menyisipkan input langsung, output tanpa escaping, kredensial demo `admin/admin`, serta konfigurasi koneksi `root` tanpa password. Jangan jalankan source legacy di server publik.
 
-### 2. Modern — demo PHP 8+ dan PDO
+### 2. Modern — PHP 8+ dan PDO
 
-Implementasi terpisah dengan koneksi database PDO, konfigurasi lokal, daftar dan pemilihan gejala, pencocokan relasi penyakit–gejala, pengurutan hasil berdasarkan jumlah gejala yang cocok, serta tampilan responsif.
+Implementasi terpisah memakai PDO, native prepared statements, validasi kode gejala, deduplikasi input, CSRF token, escaping output, dan tampilan responsif. Hasil diurutkan berdasarkan jumlah gejala yang cocok.
 
-**Interpretasi skor:** persentase overlap dihitung sebagai jumlah relasi gejala penyakit yang cocok dibagi total relasi gejala penyakit tersebut. Ini hanya skor pencocokan aturan sederhana, bukan probabilitas, validasi ilmiah, atau diagnosis veteriner.
+**Interpretasi skor:** persentase overlap dihitung sebagai jumlah gejala terpilih yang cocok dibagi total relasi gejala untuk penyakit tersebut. Ini skor pencocokan aturan sederhana, bukan probabilitas, validasi ilmiah, atau diagnosis veteriner.
 
-## Menjalankan demo modern
+## Menjalankan demo modern secara lokal
 
 Prasyarat: PHP 8.1+, ekstensi PDO MySQL, dan MySQL/MariaDB.
 
-1. Siapkan database lokal bernama `dbbebek` dengan tabel `gejala`, `penyakit`, dan `relasi` sesuai kolom yang dipakai query.
-2. Jangan mengimpor dump historis ke server publik. Periksa dan sanitasi kredensial serta data uji terlebih dahulu.
+1. Buat database lokal khusus, misalnya `dbbebek_modern`.
+2. Import `modern/schema.sql` ke database tersebut. File ini hanya memuat tabel pengetahuan `gejala`, `penyakit`, dan `relasi`; tidak memuat akun pakar, data pasien, alamat IP, atau tabel sesi dari dump lama.
 3. Salin `modern/config.example.php` menjadi `modern/config.php`.
-4. Isi DSN, username, dan password database lokal di `config.php`.
+4. Sesuaikan DSN, username, dan password di `config.php`. Gunakan user database lokal dengan hak minimum, bukan `root`.
 5. Dari folder project jalankan:
 
    ```bash
@@ -47,15 +49,14 @@ Prasyarat: PHP 8.1+, ekstensi PDO MySQL, dan MySQL/MariaDB.
 
 6. Buka `http://127.0.0.1:8000`.
 
-File `config.php` tidak boleh di-commit. Untuk penggunaan nyata, tambahkan CSRF protection, validasi input lebih ketat, logging, dan pengujian.
+File `config.php` tidak boleh di-commit. Untuk penggunaan lebih luas, tambahkan pengujian otomatis, logging terstruktur, rate limiting, dan tinjauan keamanan.
 
-## Batasan dan validasi
+## Audit dan batasan
 
-- Demo membutuhkan database dengan skema yang sesuai query di `modern/index.php`.
-- Koneksi dan query belum diuji terhadap instance MySQL aktual dalam sesi ini.
-- Belum ada validasi aturan oleh dokter hewan.
-- Jangan gunakan hasil demo untuk menentukan pengobatan atau menggantikan pemeriksaan dokter hewan.
+Lihat [AUDIT-TEKNIS.md](AUDIT-TEKNIS.md) untuk temuan static review. Audit belum mencakup eksekusi PHP lint, import database aktual, uji koneksi PDO, pengujian browser, atau penetration test.
+
+Data penyakit dan solusi berasal dari dump historis dan belum divalidasi dokter hewan. Jangan gunakan aplikasi untuk menentukan pengobatan atau menggantikan pemeriksaan dokter hewan.
 
 ## Provenance
 
-Arsip asli yang diberikan pemilik project disimpan di `legacy/SistemPakarBebek-original.zip`. Modernisasi berada di folder `modern/` dan tidak mengubah arsip tersebut. Lihat `legacy/IMPORT-NOTE.md` untuk catatan kompatibilitas dan keamanan.
+Arsip asli berada di `legacy/SistemPakarBebek-original.zip`; hasil ekstraksi ada di `legacy/SistemPakarBebek/`. Keduanya tidak diubah oleh modernisasi. Lihat `legacy/IMPORT-NOTE.md`.
