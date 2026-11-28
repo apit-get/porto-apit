@@ -73,7 +73,7 @@ jobs:
         run: |
           php -S 127.0.0.1:8000 -t projects/academic-projects/sistem-pakar-bebek/modern > /tmp/bebek-php.log 2>&1 &
           for attempt in $(seq 1 20); do
-            if curl --silent --fail http://127.0.0.1:8000/ > /tmp/bebek-get.html; then
+            if curl --silent --fail --cookie-jar /tmp/bebek-cookies.txt http://127.0.0.1:8000/ > /tmp/bebek-get.html; then
               break
             fi
             sleep 1
