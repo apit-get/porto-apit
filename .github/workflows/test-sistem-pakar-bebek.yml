@@ -98,3 +98,38 @@ jobs:
             http://127.0.0.1:8000/ > /tmp/bebek-post.html
           grep -q "Hasil pencocokan aturan" /tmp/bebek-post.html
           grep -q "overlap" /tmp/bebek-post.html
+
+      - name: Test empty, unmatched, duplicate, and invalid-CSRF inputs
+        run: |
+          token=$(grep -o 'name="csrf_token" value="[^"]*"' /tmp/bebek-get.html | sed 's/.*value="//;s/"$//')
+          test -n "$token"
+
+          curl --silent --show-error --fail \
+            --cookie /tmp/bebek-cookies.txt \
+            --data-urlencode "csrf_token=$token" \
+            http://127.0.0.1:8000/ > /tmp/bebek-empty.html
+          grep -q "Pilih minimal satu gejala yang tersedia" /tmp/bebek-empty.html
+
+          curl --silent --show-error --fail \
+            --cookie /tmp/bebek-cookies.txt \
+            --data-urlencode "csrf_token=$token" \
+            --data-urlencode "symptoms[]=G042" \
+            http://127.0.0.1:8000/ > /tmp/bebek-unmatched.html
+          grep -q "Tidak ada penyakit dalam basis pengetahuan yang cocok" /tmp/bebek-unmatched.html
+
+          curl --silent --show-error --fail \
+            --cookie /tmp/bebek-cookies.txt \
+            --data-urlencode "csrf_token=$token" \
+            --data-urlencode "symptoms[]=G001" \
+            --data-urlencode "symptoms[]=G001" \
+            --data-urlencode "symptoms[]=INVALID" \
+            http://127.0.0.1:8000/ > /tmp/bebek-duplicate.html
+          grep -q "Hasil pencocokan aturan" /tmp/bebek-duplicate.html
+
+          status=$(curl --silent --output /tmp/bebek-bad-csrf.html --write-out "%{http_code}" \
+            --cookie /tmp/bebek-cookies.txt \
+            --data-urlencode "csrf_token=invalid-token" \
+            --data-urlencode "symptoms[]=G001" \
+            http://127.0.0.1:8000/)
+          test "$status" = "400"
+          grep -q "Permintaan tidak valid" /tmp/bebek-bad-csrf.html
