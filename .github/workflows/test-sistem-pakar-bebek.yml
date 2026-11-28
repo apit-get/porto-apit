@@ -59,7 +59,7 @@ jobs:
         env:
           MYSQL_PWD: test-root-password
         run: |
-          mysql --host=127.0.0.1 --user=root -e "CREATE USER 'admin'@'127.0.0.1' IDENTIFIED BY 'admin'; GRANT SELECT ON dbbebek_modern.* TO 'admin'@'127.0.0.1';"
+          mysql --host=127.0.0.1 --user=root -e "CREATE USER 'admin'@'%' IDENTIFIED BY 'admin'; GRANT SELECT ON dbbebek_modern.* TO 'admin'@'%';"
           cat > projects/academic-projects/sistem-pakar-bebek/modern/config.php <<'PHP'
           <?php
           return [
@@ -73,12 +73,18 @@ jobs:
         run: |
           php -S 127.0.0.1:8000 -t projects/academic-projects/sistem-pakar-bebek/modern > /tmp/bebek-php.log 2>&1 &
           for attempt in $(seq 1 20); do
-            if curl --silent --fail --cookie-jar /tmp/bebek-cookies.txt http://127.0.0.1:8000/ > /tmp/bebek-get.html; then
+            if curl --silent --show-error --fail --cookie-jar /tmp/bebek-cookies.txt http://127.0.0.1:8000/ > /tmp/bebek-get.html; then
               break
             fi
             sleep 1
           done
-          grep -q "Sistem Pakar Diagnosa Penyakit Bebek" /tmp/bebek-get.html
+          if ! grep -q "Sistem Pakar Diagnosa Penyakit Bebek" /tmp/bebek-get.html; then
+            echo "PHP server log:"
+            cat /tmp/bebek-php.log
+            echo "HTTP response body:"
+            cat /tmp/bebek-get.html || true
+            exit 1
+          fi
           grep -q 'name="csrf_token"' /tmp/bebek-get.html
 
       - name: Test symptom analysis POST
