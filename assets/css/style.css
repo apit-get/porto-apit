@@ -13,3 +13,10 @@ nav a[aria-current="location"]{color:var(--mint)}
 .menu[aria-expanded="true"]{border-color:var(--mint);color:var(--mint)}
 :focus-visible{outline:2px solid var(--mint);outline-offset:4px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Career availability and target roles */
+.availability{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:6px 10px;border:1px solid #315b55;border-radius:999px;color:#aaf4df;font-size:.78rem;font-weight:700;letter-spacing:.02em}
+.availability-dot{width:8px;height:8px;border-radius:50%;background:#63e6cf;box-shadow:0 0 0 4px #63e6cf22}
+.opportunity-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.opportunity-tags span{padding:6px 10px;border-radius:8px;background:#15263a;border:1px solid #30445e;color:#dce8f7;font-size:.82rem;font-weight:600}
