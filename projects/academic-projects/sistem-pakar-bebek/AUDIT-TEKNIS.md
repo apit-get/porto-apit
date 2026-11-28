@@ -36,6 +36,8 @@ Skema modern menggunakan InnoDB, utf8mb4, primary key komposit pada relasi, inde
 - Menghapus kode gejala duplikat dari input.
 - Prepared statement PDO dengan native prepares.
 - CSRF token pada form POST.
+- Cookie sesi memakai HttpOnly dan SameSite=Lax; atribut Secure aktif otomatis saat HTTPS terdeteksi.
+- Header browser: X-Content-Type-Options, X-Frame-Options, Referrer-Policy, dan Content-Security-Policy.
 - Escaping output HTML.
 - Perhitungan overlap memakai `COUNT(DISTINCT ...)`.
 - Penanganan kondisi tidak ada hasil yang cocok.
