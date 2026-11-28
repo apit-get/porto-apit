@@ -106,6 +106,7 @@ function h(?string $value): string
 <body>
 <header>
     <span>ACADEMIC PROJECT</span>
+    <p class="author">Ceng Afit Afrizal <span>_ TI-UNSIL</span></p>
     <h1>Sistem Pakar Diagnosa Penyakit Bebek</h1>
     <p>Eksplorasi gejala berdasarkan basis pengetahuan historis project akademik.</p>
 </header>
