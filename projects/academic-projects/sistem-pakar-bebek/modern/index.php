@@ -2,6 +2,9 @@
 declare(strict_types=1);
 
 session_start();
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
 $configFile = __DIR__ . '/config.php';
 if (!is_file($configFile)) {
     http_response_code(503);
@@ -69,10 +72,6 @@ try {
     error_log('SistemPakarBebek database error: ' . $e->getMessage());
     http_response_code(500);
     exit('Database belum siap atau koneksi gagal. Periksa config.php dan impor modern/schema.sql.');
-}
-
-if (empty($_SESSION['csrf_token'])) {
-    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
 function h(?string $value): string
