@@ -14,7 +14,8 @@ Basis pemeriksaan: source dan dump SQL yang tersimpan di repository, bukan hasil
 | Koneksi | File koneksi legacy memakai user `root` tanpa password | Tidak layak untuk deployment |
 | Isolasi sesi | Tabel sementara mengikat sesi ke `REMOTE_ADDR` | Pengguna berbagi IP dapat berbenturan; IP bukan identitas sesi |
 | Integritas data | Tabel `relasi` tidak memiliki primary key/foreign key | Relasi duplikat atau orphan tidak dicegah oleh database |
-| Kualitas data | Gejala `G042` berisi teks `as` | Kemungkinan placeholder/entri tidak lengkap; perlu konfirmasi pemilik data |
+| Kualitas data | Basis pengetahuan berisi 42 gejala, 14 penyakit, dan 110 relasi unik; seluruh relasi mengarah ke kode yang tersedia | Konsistensi referensial lolos pemeriksaan statis |
+| Kualitas data | Gejala `G042` berisi teks `as` dan tidak dipakai oleh relasi mana pun | Kemungkinan placeholder/entri tidak lengkap; perlu konfirmasi pemilik data |
 | Validasi hasil | Isi penyakit/solusi berasal dari dump historis | Belum divalidasi dokter hewan; tidak boleh dianggap diagnosis/panduan pengobatan |
 
 ## Skema yang dipakai aplikasi modern
@@ -27,7 +28,7 @@ Aplikasi modern hanya membutuhkan tiga tabel pengetahuan:
 
 File `modern/schema.sql` disiapkan sebagai salinan sanitasi untuk tiga tabel tersebut. Dump legacy lengkap tidak disalin ke jalur modern. Tabel akun pakar, data pasien, IP, dan tabel sementara tidak disertakan.
 
-Skema modern menggunakan InnoDB, utf8mb4, primary key komposit pada relasi, index gejala, dan foreign key untuk menjaga integritas referensial.
+Skema modern menggunakan InnoDB, utf8mb4, primary key komposit pada relasi, index gejala, dan foreign key untuk menjaga integritas referensial. Pemeriksaan statis terhadap data hasil ekstraksi menemukan 42 gejala, 14 penyakit, 110 relasi unik, dan 0 relasi orphan. Satu gejala (`G042`) tidak terhubung ke penyakit mana pun.
 
 ## Perubahan pada demo modern
 
