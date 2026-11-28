@@ -37,10 +37,10 @@ Implementasi terpisah memakai PDO, native prepared statements, validasi kode gej
 
 Prasyarat: PHP 8.1+, ekstensi PDO MySQL, dan MySQL/MariaDB.
 
-1. Buat database lokal khusus, misalnya `dbbebek_modern`.
+1. Buat database lokal bernama `dbbebek_modern`.
 2. Import `modern/schema.sql` ke database tersebut. File ini hanya memuat tabel pengetahuan `gejala`, `penyakit`, dan `relasi`; tidak memuat akun pakar, data pasien, alamat IP, atau tabel sesi dari dump lama.
 3. Salin `modern/config.example.php` menjadi `modern/config.php`.
-4. Sesuaikan DSN, username, dan password di `config.php`. Gunakan user database lokal dengan hak minimum, bukan `root`.
+4. Konfigurasi contoh menggunakan username `admin` dan password `admin`. Buat akun MySQL tersebut khusus untuk database demo `dbbebek_modern` dan berikan hak minimum yang dibutuhkan aplikasi (saat ini hanya SELECT). Jangan jadikan akun ini sebagai MySQL root.
 5. Dari folder project jalankan:
 
    ```bash
@@ -49,7 +49,7 @@ Prasyarat: PHP 8.1+, ekstensi PDO MySQL, dan MySQL/MariaDB.
 
 6. Buka `http://127.0.0.1:8000`.
 
-File `config.php` tidak boleh di-commit. Untuk penggunaan lebih luas, tambahkan pengujian otomatis, logging terstruktur, rate limiting, dan tinjauan keamanan.
+File `config.php` tidak boleh di-commit. Kredensial `admin/admin` hanya untuk lingkungan lokal/demo; jangan gunakan pada server publik atau produksi. Untuk deployment, gunakan kredensial kuat melalui secret/environment variable dan batasi hak akses database.
 
 ## Audit dan batasan
 
