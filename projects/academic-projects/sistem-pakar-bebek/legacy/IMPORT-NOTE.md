@@ -1,9 +1,19 @@
-# Legacy source archive — import note
+# Legacy source archive — import status
 
-The owner supplied the original ZIP `SistemPakarBebek-20261128T175559Z-1-001.zip`.
+Original upload supplied by the project owner:
+`SistemPakarBebek-20261128T175559Z-1-001.zip`
 
-The original archive contains 23 entries, including PHP source files, HTML pages, images, CSS, and `dbbebek.sql`. Its contents were inspected to identify the legacy stack and data model.
+The ZIP contains 23 entries: PHP source, HTML pages, CSS, image assets, and the original `dbbebek.sql`.
 
-**Preservation status:** the original ZIP and all 23 original files have not yet been committed into this directory. This note intentionally does not claim otherwise. The exact ZIP should be uploaded here unchanged as `SistemPakarBebek-original.zip`, then extracted into this `legacy/` directory without editing the originals.
+## Important status
+The original ZIP and its 23 entries are **not yet committed to this repository**. The available GitHub connection supports creating text files and Git objects, but does not provide a direct binary upload from the conversation's local attachment. The archive must be uploaded through GitHub's web interface or a local authenticated Git client.
 
-The modern implementation is separate under `../modern/`.
+Upload the ZIP unchanged to this directory as:
+`SistemPakarBebek-original.zip`
+
+Then extract it into this `legacy/` directory (preserve the original `SistemPakarBebek/` folder hierarchy). Do not replace the original files with reconstructed copies.
+
+## Security review
+The original SQL dump includes obsolete demo credentials (admin/admin), test records, and legacy MySQL/MyISAM structures. Treat it as historical coursework only. Never deploy it as-is or expose the original credentials. Create a separate sanitized database copy for local testing.
+
+The modern implementation lives in `../modern/` and is intentionally separate from the legacy coursework.
