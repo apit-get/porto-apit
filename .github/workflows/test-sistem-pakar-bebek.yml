@@ -59,13 +59,13 @@ jobs:
         env:
           MYSQL_PWD: test-root-password
         run: |
-          mysql --host=127.0.0.1 --user=root -e "CREATE USER 'duck_app'@'127.0.0.1' IDENTIFIED BY 'test-app-password'; GRANT SELECT ON dbbebek_modern.* TO 'duck_app'@'127.0.0.1';"
+          mysql --host=127.0.0.1 --user=root -e "CREATE USER 'admin'@'127.0.0.1' IDENTIFIED BY 'admin'; GRANT SELECT ON dbbebek_modern.* TO 'admin'@'127.0.0.1';"
           cat > projects/academic-projects/sistem-pakar-bebek/modern/config.php <<'PHP'
           <?php
           return [
               'dsn' => 'mysql:host=127.0.0.1;dbname=dbbebek_modern;charset=utf8mb4',
-              'username' => 'duck_app',
-              'password' => 'test-app-password',
+              'username' => 'admin',
+              'password' => 'admin',
           ];
           PHP
 
@@ -86,7 +86,6 @@ jobs:
           token=$(grep -o 'name="csrf_token" value="[^"]*"' /tmp/bebek-get.html | sed 's/.*value="//;s/"$//')
           test -n "$token"
           curl --silent --show-error --fail \
-            --cookie-jar /tmp/bebek-cookies.txt \
             --cookie /tmp/bebek-cookies.txt \
             --data-urlencode "csrf_token=$token" \
             --data-urlencode "symptoms[]=G001" \
