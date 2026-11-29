@@ -13,7 +13,7 @@ Setiap tipe console mempunyai:
 - Sewa per jam: jumlah jam yang ditagihkan = pembulatan ke atas durasi aktual / 1 jam.
 - Sewa per hari: jumlah hari yang ditagihkan = pembulatan ke atas durasi aktual / 24 jam.
 - Subtotal = jumlah unit × kuantitas waktu × tarif unit.
-- Denda = jam keterlambatan dibulatkan ke atas × late_hourly_rate.
+- Saat pengembalian, hitung durasi aktual sejak mulai. Kuantitas aktual = pembulatan ke atas (durasi aktual / 1 jam atau 24 jam sesuai mode). Biaya tambahan durasi = nilai aktual setelah pembulatan dikurangi subtotal awal, minimum nol. Dengan demikian sewa harian 25 jam dihitung 2 hari, bukan 1 hari ditambah 1 jam.
 - Total tagihan = subtotal - diskon + denda.
 - Sisa pembayaran = total tagihan - pembayaran yang sudah diterima.
 - Deposit bukan otomatis pendapatan; catat pengembalian/potongan deposit secara terpisah.
