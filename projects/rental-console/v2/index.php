@@ -49,6 +49,18 @@ if($r==='customers'){
  $b='<div class="hero"><div><div class="eyebrow">CUSTOMER MANAGEMENT</div><h1>Data penyewa</h1><p>Foto identitas wajib untuk verifikasi jaminan. File tidak disimpan di folder publik.</p></div></div><section class="panel"><h2>Registrasi penyewa</h2><form method="post" enctype="multipart/form-data" class="gridform"><input type="hidden" name="csrf" value="'.e(csrf_token()).'"><label>Nama lengkap<input name="full_name" required maxlength="120"></label><label>Nomor telepon<input name="phone" required></label><label>Email<input type="email" name="email"></label><label>Jenis identitas<select name="identity_type"><option>KTP</option><option>SIM</option><option>PASSPORT</option></select></label><label class="span2">Alamat<textarea name="address"></textarea></label><label class="span2">Foto KTP/identitas (JPG/PNG, maks. 2 MB)<input type="file" name="identity_photo" accept="image/jpeg,image/png" required></label><button>Simpan penyewa</button></form></section><section class="panel"><h2>Daftar penyewa</h2><div class="tablewrap"><table><tr><th>Kode</th><th>Nama</th><th>Telepon</th><th>Email</th></tr>';foreach($rows as $x)$b.='<tr><td>'.e($x['customer_code']).'</td><td>'.e($x['full_name']).'</td><td>'.e($x['phone']).'</td><td>'.e($x['email']??'-').'</td></tr>';$b.='</table></div></section>';page('Penyewa',$b);
 }
 
+
+if($r==='identity-photo'){
+ require_admin();
+ $cid=(int)($_GET['id']??0);
+ $q=$pdo->prepare("SELECT identity_photo_path,identity_photo_mime FROM customers WHERE id=?");
+ $q->execute([$cid]);$photo=$q->fetch();
+ if(!$photo){http_response_code(404);exit('Foto tidak ditemukan');}
+ $base=realpath($config['private_upload_dir']);$file=$base?realpath($base.'/'.$photo['identity_photo_path']):false;
+ if(!$base||!$file||!str_starts_with($file,$base.DIRECTORY_SEPARATOR)||!is_file($file)){http_response_code(404);exit('File tidak tersedia');}
+ header('Content-Type: '.$photo['identity_photo_mime']);header('Content-Length: '.filesize($file));header('Content-Disposition: inline; filename=identity-'.$cid);readfile($file);exit;
+}
+
 if($r==='rates'){
  require_admin();
  if($_SERVER['REQUEST_METHOD']==='POST'){verify_csrf();$pdo->prepare("INSERT INTO rate_cards(console_type_id,hourly_rate,daily_rate,late_hourly_rate,deposit_amount,effective_from,is_active) VALUES(?,?,?,?,?,CURDATE(),1)")->execute([(int)$_POST['type_id'],(float)$_POST['hourly_rate'],(float)$_POST['daily_rate'],(float)$_POST['late_hourly_rate'],(float)$_POST['deposit_amount']]);flash('Tarif baru diaktifkan.');go('?r=rates');}
