@@ -42,3 +42,16 @@ V2 disiapkan sebagai pengembangan baru di samping aplikasi legacy. Database MySQ
 ## Status
 
 Schema V2 dan rancangan modul sudah ditambahkan. UI/backend operasional, pengujian integrasi, kebijakan pembulatan jam/hari, dan konfigurasi tarif belum selesai. Jangan gunakan untuk transaksi nyata sampai seluruh kontrol keamanan dan alur end-to-end diuji.
+
+
+## Implementasi aplikasi (MVP)
+
+Backend PHP dan UI responsif tersedia di folder ini:
+- `index.php`: login, dashboard, inventaris, penyewa, tarif, transaksi, pembayaran, pengembalian, invoice/struk, dan akses foto identitas khusus admin.
+- `bootstrap.php`: PDO, session, CSRF, escaping output, dan security headers.
+- `assets/style.css`: UI desktop/mobile dan print stylesheet.
+- `bin/create-admin.php`: pembuatan akun admin dari CLI.
+- `DEPLOYMENT.md`: langkah instalasi dan konfigurasi.
+- `.htaccess`: proteksi direktori konfigurasi dan source untuk Apache.
+
+MVP ini belum setara sistem produksi penuh. Belum ada pemrosesan deposit kembali/potongan deposit, pembatalan/refund, diskon, multi-item dalam satu transaksi, retensi/penghapusan identitas, ekspor laporan, maupun test integrasi database. Pembayaran dibatasi agar tidak melebihi saldo. Uji alur dan keamanan sebelum digunakan untuk transaksi riil.
