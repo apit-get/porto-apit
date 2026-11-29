@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS petugas (
   id_petugas int(6) NOT NULL AUTO_INCREMENT,
   nama_petugas varchar(100) NOT NULL,
   user_petugas varchar(40) NOT NULL,
-  pass_petugas varchar(40) NOT NULL,
+  pass_petugas varchar(255) NOT NULL,
   kontak_petugas varchar(30) NOT NULL,
   alamat_petugas varchar(120) NOT NULL,
   PRIMARY KEY (id_petugas)
