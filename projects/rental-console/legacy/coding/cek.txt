@@ -1,0 +1,27 @@
+				<li><a href="#">Laporan<span class="arrow"></a>
+						<ul class="submenu level-1">
+								<li><a href="lapdatapetugas.php">LD Petugas</a></li>
+								<li><a href="lapdataconsole.php">LD Console</a></li>
+								<li><a href="lapdatapelanggan.php">LD Pelanggan</a></li>
+								<li><a href="lapdatarental.php">LD Perntalan</a></li>
+                      	</ul>
+				</li>
+				
+
+				<script language='JavaScript'>
+var txt=" | SS Rental : Registrasi Petugas | ";
+var kecepatan=450;var segarkan=null;function bergerak() { document.title=txt;
+txt=txt.substring(1,txt.length)+txt.charAt(0);
+segarkan=setTimeout("bergerak()",kecepatan);}bergerak();
+</script>
+
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />   lin5
+	<link rel="shortcut icon" href="../gambar/Joystick.ico"/>
+	
+	
+	
+	#50a3a2			lin 24
+	
+	
+	beranda.php  	
