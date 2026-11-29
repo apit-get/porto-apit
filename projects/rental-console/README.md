@@ -1,28 +1,32 @@
 # Rental Console
 
-Aplikasi web sederhana untuk administrasi penyewaan game console.
+Aplikasi web administrasi penyewaan game console berbasis PHP dan MySQL. Source aplikasi asli dipertahankan di folder `legacy/` agar struktur historisnya tidak tercampur dengan dokumentasi dan file pendukung.
 
-## Isi project
-- PHP: autentikasi, data console, pelanggan, petugas, transaksi rental, dan laporan.
-- MySQL: struktur database disiapkan pada `database/schema.sql`.
-- Front-end: HTML, CSS, JavaScript, LESS, dan aset gambar.
+## Struktur
+- `legacy/coding/`: modul PHP untuk petugas, console, pelanggan, transaksi rental, dan laporan.
+- `legacy/css/`, `legacy/js/`, `legacy/less/`: aset front-end.
+- `legacy/gambar/`: gambar dan ikon.
+- `database/schema.sql`: skema database bersih tanpa data personal.
+- `database/migrations/`: perubahan skema untuk database yang sudah ada.
+- `SECURITY-NOTES.md`: status hardening dan risiko yang masih tersisa.
 
 ## Menjalankan secara lokal
-Aplikasi ini membutuhkan web server yang mendukung PHP dan MySQL/MariaDB (contoh: XAMPP).
+Gunakan PHP 7.4+ dengan MySQL/MariaDB (misalnya XAMPP). Letakkan folder project di web root, buat database `rentalconsole`, lalu import `database/schema.sql`.
 
-1. Salin folder `rental-console` ke direktori web server (misalnya `htdocs`).
-2. Buat database bernama `rentalconsole`.
-3. Import `database/schema.sql` melalui phpMyAdmin atau MySQL CLI.
-4. Sesuaikan kredensial database pada `coding/koneksi.php` dan konfigurasi koneksi lain yang masih legacy.
-5. Akses `http://localhost/rental-console/`.
+Atur environment variable PHP/server:
+- `DB_HOST`
+- `DB_NAME` (default: `rentalconsole`)
+- `DB_USER` (default: `rental_app`)
+- `DB_PASS`
 
-> Catatan: project ini merupakan aplikasi PHP server-side. GitHub Pages hanya menyajikan file statis dan tidak menjalankan PHP/MySQL. Untuk deployment publik, gunakan hosting yang mendukung PHP + MySQL.
+Akses halaman login di `http://localhost/rental-console/legacy/`.
 
-## Status dan batasan
-Kode sumber diunggah sebagai arsip project agar dapat ditinjau dan dikembangkan. Ini belum merupakan deployment produksi. Sebelum dipublikasikan, lakukan audit keamanan dan modernisasi kode PHP lama, terutama autentikasi, query SQL, validasi input, penanganan error, dan pengelolaan konfigurasi.
+Jika memakai database lama, backup terlebih dahulu lalu jalankan migration `database/migrations/2026-11-30-password-hash-column.sql`. Login yang diperbarui memakai `password_verify()`; password lama berbasis MD5/plain-text harus di-reset dan disimpan ulang menggunakan `password_hash()`.
 
-## Data
-Dump asli tidak disertakan karena berisi data personal contoh (nama, alamat, nomor telepon) serta akun demo dengan kredensial lemah. `database/schema.sql` hanya memuat struktur tabel tanpa data personal.
+## Status deployment
+Project ini belum siap produksi. Login sudah diperketat pada endpoint, tetapi setiap halaman dan endpoint mutasi tetap harus memeriksa session dan otorisasi. Audit query SQL, validasi input, output escaping, CSRF, rate limiting, session cookie, dan dependency PDF masih diperlukan.
 
-## Dependency legacy
-Library mPDF lama tidak disertakan dalam upload ini. Fitur laporan PDF yang memanggil `coding/mpdf/mpdf.php` memerlukan instalasi dependency yang kompatibel atau migrasi ke versi mPDF modern.
+Aplikasi ini membutuhkan server PHP dan database MySQL/MariaDB. GitHub Pages tidak dapat menjalankan PHP atau menyediakan database backend. Untuk hosting publik, gunakan layanan yang mendukung PHP + MySQL.
+
+## Data dan keamanan
+Dump database asli sengaja tidak disertakan pada branch saat ini karena mengandung nama, alamat, nomor telepon, serta kredensial demo yang lemah. Perlu diingat bahwa file yang dihapus masih mungkin tersedia di riwayat Git lama, fork, clone, atau cache; lihat `SECURITY-NOTES.md`.
