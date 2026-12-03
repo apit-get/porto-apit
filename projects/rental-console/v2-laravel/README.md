@@ -14,10 +14,10 @@ Versi Laravel dipisahkan dari aplikasi PHP native yang ada di `../v2/`. Keduanya
 1. Nyalakan MySQL/MariaDB dari XAMPP. Buka terminal XAMPP, pindah ke folder ini, lalu jalankan `composer install`.
 2. Salin `.env.example` menjadi `.env`, lalu sesuaikan `DB_HOST`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD`.
 3. Di phpMyAdmin, import `../v2/database/schema.sql`. Untuk tarif contoh, import juga `../v2/database/seed_dummy.sql`.
-4. Atur `PRIVATE_UPLOAD_DIR` ke folder di luar direktori publik web, misalnya `C:/rental-private/identity`, lalu buat foldernya.
-5. Buat kunci aplikasi: `php artisan key:generate`.
-6. Buat akun admin: `php artisan rental:create-admin "Administrator" admin`. Masukkan password minimal 12 karakter saat diminta.
-7. Jalankan lokal: `php artisan serve --host=127.0.0.1 --port=8000`, kemudian buka `http://127.0.0.1:8000`. Apache tidak diperlukan untuk perintah ini; MySQL dari XAMPP tetap harus aktif.
+4. Isi seed demo dengan `php artisan db:seed` (atau `php artisan db:seed --class="Database\\Seeders\\RentalDemoSeeder"`). Seeder membuat masing-masing 200 akun, penyewa, unit, rental, item rental, dan audit log, serta 200 pembayaran. Login admin demo ditampilkan sekali di terminal saat akun dibuat. Semua data fiktif dan placeholder foto tidak memiliki file gambar.\n5. Atur `PRIVATE_UPLOAD_DIR` ke folder di luar direktori publik web, misalnya `C:/rental-private/identity`, lalu buat foldernya.
+6. Buat kunci aplikasi: `php artisan key:generate`.
+7. Buat akun admin: `php artisan rental:create-admin "Administrator" admin`. Masukkan password minimal 12 karakter saat diminta.
+8. Jalankan lokal: `php artisan serve --host=127.0.0.1 --port=8000`, kemudian buka `http://127.0.0.1:8000`. Apache tidak diperlukan untuk perintah ini; MySQL dari XAMPP tetap harus aktif.
 
 Jangan arahkan DocumentRoot Apache ke folder proyek. Untuk menjalankan lewat Apache, atur VirtualHost agar DocumentRoot menunjuk langsung ke subfolder `public/` dan izinkan `.htaccess`.
 
@@ -27,7 +27,7 @@ Dashboard dengan ringkasan dan grafik, Inventaris, Status Sewa, Penyewa, Transak
 
 ## Struktur agar mudah diedit
 
-- `routes/web.php`: URL, middleware, dan nama route.
+- `routes/web.php`: URL, middleware, dan nama route.\n- `database/seeders/RentalDemoSeeder.php`: data simulasi terhubung; tidak menghapus data lain.
 - `app/Http/Controllers/`: logika setiap menu/transaksi.
 - `app/Models/`: model akun dan role.
 - `resources/views/layouts/app.blade.php`: navigasi dan kerangka Bootstrap.
