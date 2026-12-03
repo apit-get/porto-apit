@@ -9,8 +9,8 @@ class CustomerController extends Controller
 {
     public function index(){return view('customers.index',['customers'=>DB::table('customers')->orderByDesc('id')->paginate(20)]);}
     public function store(Request $request){
-        $data=$request->validate(['full_name'=>'required|string|max:120','phone'=>'required|string|max:30','email'=>'nullable|email|max:150','address'=>'nullable|string','identity_type'=>'required|in:KTP,SIM,PASSPORT','identity_photo'=>'required|image|mimes:jpg,jpeg,png|max:2048']);
-        $file=$request->file('identity_photo');$path=Storage::disk('local')->putFileAs('', $file,Str::random(48).'.'.$file->extension());
+        $data=$request->validate(['full_name'=>'required|string|max:120','phone'=>'required|string|max:30','email'=>'nullable|email|max:150|unique:customers,email','address'=>'nullable|string','identity_type'=>'required|in:KTP,SIM,PASSPORT','identity_photo'=>'required|image|mimes:jpg,jpeg,png|max:2048']);
+        $file=$request->file('identity_photo');$path=Storage::disk('local')->putFileAs('identity', $file,Str::random(48).'.'.$file->extension());
         DB::table('customers')->insert([
             'customer_code'=>'CUS-'.now()->format('ymd').'-'.strtoupper(Str::random(6)),
             'full_name'=>$data['full_name'],'phone'=>$data['phone'],'email'=>$data['email']??null,'address'=>$data['address']??null,
