@@ -18,7 +18,7 @@ Versi Laravel dipisahkan dari aplikasi PHP native yang ada di `../v2/`. Keduanya
 5. Atur `PRIVATE_UPLOAD_DIR` ke folder di luar direktori publik web, misalnya `C:/rental-private/identity`, lalu buat foldernya.
 6. Buat kunci aplikasi: `php artisan key:generate`.
 7. Buat akun admin: `php artisan rental:create-admin "Administrator" admin`. Masukkan password minimal 12 karakter saat diminta.
-8. Jalankan lokal: `php artisan serve --host=127.0.0.1 --port=8000`, kemudian buka `http://127.0.0.1:8000`. Apache tidak diperlukan untuk perintah ini; MySQL dari XAMPP tetap harus aktif.
+7. Jalankan lokal: `php artisan serve --host=127.0.0.1 --port=8000`, kemudian buka `http://127.0.0.1:8000`. Apache tidak diperlukan untuk perintah ini; MySQL dari XAMPP tetap harus aktif.
 
 Jangan arahkan DocumentRoot Apache ke folder proyek. Untuk menjalankan lewat Apache, atur VirtualHost agar DocumentRoot menunjuk langsung ke subfolder `public/` dan izinkan `.htaccess`.
 
