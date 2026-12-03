@@ -1,39 +1,29 @@
-# Ceng Afit Afrizal — Portfolio
+# Portfolio Ceng Afit Afrizal
 
-Personal portfolio website highlighting IT Infrastructure, Data Center Operations, Database Service Desk, and IT Support experience.
+Hai! Ini website portfolio yang nunjukin pengalaman di bidang IT Infrastructure, Data Center, Database Service Desk, dan IT Support.
 
-## Live site
+**Author: Ceng Afit Afrizal**
+
+## Lihat website
 https://apit-get.github.io/ceng-afit-afrizal/
 
-## Project structure
-```
-.
-├── index.html
-├── assets/
-│   ├── css/
-│   │   └── style.css
-│   └── js/
-│       └── main.js
-├── projects/
-│   └── dba-operations-lab/
-└── .github/
-    └── workflows/
-        └── deploy.yml
-```
+## Isi repo
+- `index.html`: halaman utama.
+- `assets/css/style.css`: tampilan dan layout.
+- `assets/js/main.js`: navigasi dan efek halaman.
+- `projects/`: kumpulan project.
+- `.github/workflows/`: alur deploy ke GitHub Pages.
 
-## Technology
-- HTML5 for semantic page structure
-- CSS3 in `assets/css/style.css` for layout, responsive design, and visual styling
-- Vanilla JavaScript in `assets/js/main.js` for mobile navigation, scroll reveal, active-section navigation, and dynamic year
-- GitHub Pages + GitHub Actions for deployment
+## Teknologi
+Website ini dibuat pakai HTML, CSS, dan JavaScript biasa. GitHub Actions membantu deploy ke GitHub Pages.
 
-## Local preview
-Open `index.html` in a browser, or run a local static server from the repository root.
+## Coba di komputer sendiri
+Buka `index.html` di browser, atau jalankan web server lokal dari folder utama repo.
 
-## Deployment
-The GitHub Actions workflow deploys the repository root to GitHub Pages when changes are pushed to `main`.
+## Deploy
+Setiap perubahan yang masuk ke branch `main` akan diproses oleh workflow GitHub Actions.
 
-## Backend note
-GitHub Pages serves static websites and does not execute PHP. If server-side functionality is needed later (for example, a contact form that stores submissions), it must use an external backend/API or move to PHP-capable hosting.
+## Catatan
+GitHub Pages hanya menjalankan website statis. Kalau butuh backend seperti PHP atau database, aplikasinya perlu dipasang di hosting yang mendukung itu.
 
 © Ceng Afit Afrizal
