@@ -32,7 +32,7 @@ class RentalController extends Controller
     }
     public function payment(Request $request,int $id){
         $data=$request->validate(['amount'=>'required|numeric|min:1','payment_method'=>'required|in:cash,transfer,qris,debit,other']);
-        DB::transaction(function()use($data,$id){$r=DB::table('rentals')->where('id',$id)->lockForUpdate()->first();abort_unless($r,404);if((float)$data['amount']>(float)$r->grand_total-(float)$r->amount_paid)throw \Illuminate\Validation\ValidationException::withMessages(['amount'=>'Pembayaran melebihi sisa tagihan.']);DB::table('payments')->insert(['rental_id'=>$id,'received_by'=>auth()->id(),'payment_method'=>$data['payment_method'],'amount'=>$data['amount'],'paid_at'=>now()]);DB::table('rentals')->where('id',$id)->increment('amount_paid',(float)$data['amount']);});
+        DB::transaction(function()use($data,$id){$r=DB::table('rentals')->where('id',$id)->lockForUpdate()->first();abort_unless($r,404);abort_unless(in_array($r->rental_status,['active','overdue'],true),422);if((float)$data['amount']>(float)$r->grand_total-(float)$r->amount_paid)throw \Illuminate\Validation\ValidationException::withMessages(['amount'=>'Pembayaran melebihi sisa tagihan.']);DB::table('payments')->insert(['rental_id'=>$id,'received_by'=>auth()->id(),'payment_method'=>$data['payment_method'],'amount'=>$data['amount'],'paid_at'=>now()]);DB::table('rentals')->where('id',$id)->increment('amount_paid',(float)$data['amount']);});
         return back()->with('success','Pembayaran dicatat.');
     }
     public function returnUnit(int $id){
