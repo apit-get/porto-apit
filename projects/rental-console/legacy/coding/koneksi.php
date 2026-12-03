@@ -1,19 +1,23 @@
-<?php 
+<?php
+/**
+ * Database connection.
+ * Configure DB_HOST, DB_NAME, DB_USER and DB_PASS in the server environment.
+ */
+mysqli_report(MYSQLI_REPORT_OFF);
 
-define("DB_HOST", "localhost");
-define("DB_NAME", "rentalconsole");
-define("DB_USER", "root");
-define("DB_PASS", "");
+$dbHost = getenv('DB_HOST') ?: '127.0.0.1';
+$dbName = getenv('DB_NAME') ?: 'rentalconsole';
+$dbUser = getenv('DB_USER') ?: 'rental_app';
+$dbPass = getenv('DB_PASS');
 
-$mysqli = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
-
-if ($mysqli->connect_errno) {
-    echo "Failed to connect to MySQL: (" . $mysqli->connect_errno . ") " . $mysqli->connect_error;
+if ($dbPass === false) {
+    $dbPass = '';
 }
 
-	// $query = "select nama_petugas from petugas where user_petugas='$user' and pass_petugas= md5('$pwd')";
-	// $result = mysqli_query($conn, $query);
-	// $num = mysqli_num_rows($result);
-	
-/* Please remove on production */
-mysqli_report(MYSQLI_REPORT_ERROR);
+$mysqli = new mysqli($dbHost, $dbUser, $dbPass, $dbName);
+if ($mysqli->connect_errno) {
+    error_log('Rental Console database connection failed: ' . $mysqli->connect_error);
+    http_response_code(503);
+    exit('Layanan database sedang tidak tersedia.');
+}
+$mysqli->set_charset('utf8mb4');

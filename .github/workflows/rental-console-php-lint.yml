@@ -1,0 +1,20 @@
+name: Rental Console PHP syntax
+on:
+  push:
+    paths:
+      - 'projects/rental-console/v2/**/*.php'
+      - '.github/workflows/rental-console-php-lint.yml'
+  pull_request:
+    paths:
+      - 'projects/rental-console/v2/**/*.php'
+      - '.github/workflows/rental-console-php-lint.yml'
+jobs:
+  php-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+      - name: Lint PHP files
+        run: find projects/rental-console/v2 -name '*.php' -print0 | xargs -0 -n1 php -l
