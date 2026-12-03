@@ -1,0 +1,4 @@
+{{-- Login form. Laravel handles CSRF and session regeneration. --}}
+@extends('layouts.app')
+@section('title','Masuk')
+@section('content')<div class="row justify-content-center mt-5"><div class="col-md-5 col-lg-4"><div class="card p-4"><div class="text-success small fw-bold">OPERATIONS PORTAL</div><h1 class="h3 mt-2">Masuk ke Rental Console</h1><p class="text-secondary">Gunakan akun yang sudah terdaftar.</p><form method="post" action="{{ route('login.submit') }}">@csrf<label class="form-label">Username</label><input class="form-control mb-3" name="username" value="{{ old('username') }}" required autofocus><label class="form-label">Password</label><input class="form-control mb-3" type="password" name="password" required><button class="btn btn-success w-100">Masuk</button></form></div></div></div>@endsection
