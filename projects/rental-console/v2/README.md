@@ -45,3 +45,8 @@ Lihat [DEPLOYMENT.md](DEPLOYMENT.md) untuk langkah lengkap. Tarif seed contoh ad
 - Foto identitas harus disimpan di luar document root; jangan commit foto atau data pribadi nyata.
 - Prototipe belum mencakup refund deposit, pembatalan/refund, diskon, multi-item per rental, retensi identitas, dan pengujian integrasi database. Lakukan pengujian keamanan dan operasional sebelum penggunaan transaksi nyata.
 
+
+
+## Versi Laravel 10 + Bootstrap
+
+Versi backend Laravel dan tampilan Bootstrap tersedia di folder sibling `v2-laravel/`. Ikuti petunjuk instalasi pada [README Laravel](../v2-laravel/README.md). Versi PHP native ini tetap disimpan sebagai cadangan.
