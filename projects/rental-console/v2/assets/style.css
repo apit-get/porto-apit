@@ -15,3 +15,11 @@
 .status-dot{width:10px;height:10px;border-radius:50%;background:#087f6b}
 .status-overdue{background:#e99a33}.status-returned{background:#4394d1}.status-cancelled{background:#b83243}.status-reserved{background:#8b78c8}
 @media(max-width:760px){.dashboard-charts{grid-template-columns:1fr}}
+
+.status-stats{margin:14px 0 22px}
+.status-filters{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.filter-link{display:inline-block;padding:7px 10px;border:1px solid #dce5e9;border-radius:999px;text-decoration:none;font-size:11px;color:#536078!important;background:#fff}
+.filter-link.selected{background:#087f6b;color:#fff!important;border-color:#087f6b}
+.unit-badge{display:inline-block;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:700;background:#e1f6ef;color:#12624f}
+.badge-rented{background:#fff1d9;color:#8d5700}.badge-maintenance{background:#e9e4f8;color:#574494}.badge-inactive{background:#edf0f4;color:#69758a}
+@media(max-width:760px){.status-filters{justify-content:flex-start;margin-top:12px}.section-head{align-items:flex-start;flex-direction:column;gap:10px}}
