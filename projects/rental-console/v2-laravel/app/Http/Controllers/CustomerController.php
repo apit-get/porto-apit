@@ -8,6 +8,14 @@ use Illuminate\Support\Str;
 class CustomerController extends Controller
 {
     public function index(){return view('customers.index',['customers'=>DB::table('customers')->orderByDesc('id')->paginate(20)]);}
+    public function identityPhoto(int $id){
+        abort_unless(auth()->user()->role()->value('role_key')==='admin',403);
+        $customer=DB::table('customers')->where('id',$id)->first();
+        abort_unless($customer,404);
+        $file='identity/'.basename($customer->identity_photo_path);
+        abort_unless(Storage::disk('local')->exists($file),404);
+        return response()->file(Storage::disk('local')->path($file),['Content-Type'=>$customer->identity_photo_mime,'X-Content-Type-Options'=>'nosniff']);
+    }
     public function store(Request $request){
         $data=$request->validate(['full_name'=>'required|string|max:120','phone'=>'required|string|max:30','email'=>'nullable|email|max:150|unique:customers,email','address'=>'nullable|string','identity_type'=>'required|in:KTP,SIM,PASSPORT','identity_photo'=>'required|image|mimes:jpg,jpeg,png|max:2048']);
         $file=$request->file('identity_photo');$path=Storage::disk('local')->putFileAs('identity', $file,Str::random(48).'.'.$file->extension());
