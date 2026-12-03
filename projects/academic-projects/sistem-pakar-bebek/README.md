@@ -1,62 +1,42 @@
-# Sistem Pakar Diagnosa Penyakit Bebek
+# Sistem Pakar Penyakit Bebek
 
-**Academic project · Legacy preservation + PHP modernization**
+Project kuliah untuk mencocokkan gejala bebek dengan daftar penyakit dan gejalanya. Versi lama disimpan terpisah, sementara versi modern ada di folder `modern/`.
 
-Project akademik untuk pencocokan gejala penyakit bebek berdasarkan basis pengetahuan (relasi penyakit–gejala). Repository memisahkan source historis dari implementasi modern agar perubahan tidak menghapus jejak source asli.
+**Author: Ceng Afit Afrizal**
 
-## Struktur
+## Isi folder
+- `legacy/`: arsip source lama untuk dokumentasi.
+- `modern/`: aplikasi PHP modern.
+- `modern/schema.sql`: tabel dan data pengetahuan yang sudah dibersihkan.
+- `AUDIT-TEKNIS.md`: catatan hasil pemeriksaan teknis.
 
-```text
-sistem-pakar-bebek/
-├── README.md
-├── legacy/
-│   ├── SistemPakarBebek-original.zip
-│   ├── SistemPakarBebek/       # 23 entri hasil ekstraksi
-│   └── IMPORT-NOTE.md
-└── modern/
-    ├── index.php
-    ├── style.css
-    ├── config.example.php
-    ├── schema.sql              # skema dan data pengetahuan yang disanitasi
-    └── .gitignore
-```
+## Versi yang tersedia
+### Legacy
+Source lama memakai fungsi PHP `mysql_*` yang sudah tidak tersedia di PHP modern. Ada juga query yang kurang aman dan akun demo dengan password lemah. Jangan jalankan versi ini di server publik.
 
-## Jalur project
+### Modern
+Versi baru memakai PHP 8+, PDO, prepared statement, validasi input, CSRF token, dan escaping output. Hasilnya diurutkan berdasarkan jumlah gejala yang cocok.
 
-### 1. Legacy — arsip asli
+Skor yang ditampilkan adalah hasil pencocokan aturan sederhana. Ini bukan probabilitas, diagnosis resmi, atau pengganti pemeriksaan dokter hewan.
 
-ZIP asli dipertahankan apa adanya dan diekstrak untuk inspeksi. Source lama menggunakan API PHP `mysql_*` yang sudah dihapus dari PHP modern. Audit menemukan query SQL yang menyisipkan input langsung, output tanpa escaping, kredensial demo `admin/admin`, serta konfigurasi koneksi `root` tanpa password. Jangan jalankan source legacy di server publik.
-
-### 2. Modern — PHP 8+ dan PDO
-
-Implementasi terpisah memakai PDO, native prepared statements, validasi kode gejala, deduplikasi input, CSRF token, escaping output, dan tampilan responsif. Hasil diurutkan berdasarkan jumlah gejala yang cocok.
-
-**Interpretasi skor:** persentase overlap dihitung sebagai jumlah gejala terpilih yang cocok dibagi total relasi gejala untuk penyakit tersebut. Ini skor pencocokan aturan sederhana, bukan probabilitas, validasi ilmiah, atau diagnosis veteriner.
-
-## Menjalankan demo modern secara lokal
-
-Prasyarat: PHP 8.1+, ekstensi PDO MySQL, dan MySQL/MariaDB.
+## Cara menjalankan demo
+Yang dibutuhkan: PHP 8.1+, ekstensi PDO MySQL, dan MySQL/MariaDB.
 
 1. Buat database lokal bernama `dbbebek_modern`.
-2. Import `modern/schema.sql` ke database tersebut. File ini hanya memuat tabel pengetahuan `gejala`, `penyakit`, dan `relasi`; tidak memuat akun pakar, data pasien, alamat IP, atau tabel sesi dari dump lama.
+2. Import `modern/schema.sql`. File ini hanya berisi tabel pengetahuan, tanpa akun pakar, data pasien, alamat IP, atau tabel sesi dari dump lama.
 3. Salin `modern/config.example.php` menjadi `modern/config.php`.
-4. Konfigurasi contoh menggunakan username `admin` dan password `admin`. Buat akun MySQL tersebut khusus untuk database demo `dbbebek_modern` dan berikan hak minimum yang dibutuhkan aplikasi (saat ini hanya SELECT). Jangan jadikan akun ini sebagai MySQL root.
-5. Dari folder project jalankan:
-
+4. Siapkan akun MySQL lokal khusus untuk database demo dengan hak akses minimum. Contoh konfigurasi memakai `admin/admin`; jangan gunakan akun itu sebagai root atau di server publik.
+5. Dari folder project, jalankan:
    ```bash
    php -S 127.0.0.1:8000 -t modern
    ```
+6. Buka http://127.0.0.1:8000.
 
-6. Buka `http://127.0.0.1:8000`.
+Jangan commit `config.php`. Untuk hosting, pakai password kuat dan simpan pengaturan sensitif di environment variable.
 
-File `config.php` tidak boleh di-commit. Kredensial `admin/admin` hanya untuk lingkungan lokal/demo; jangan gunakan pada server publik atau produksi. Untuk deployment, gunakan kredensial kuat melalui secret/environment variable dan batasi hak akses database.
+## Batasan
+Data penyakit dan solusi berasal dari dump lama dan belum divalidasi dokter hewan. Jangan pakai aplikasi ini untuk menentukan obat atau menggantikan pemeriksaan profesional.
 
-## Audit dan batasan
+Audit saat ini belum mencakup uji PHP, import database, koneksi PDO, pengujian browser, atau penetration test. Arsip legacy tetap disimpan; lihat `legacy/IMPORT-NOTE.md`.
 
-Lihat [AUDIT-TEKNIS.md](AUDIT-TEKNIS.md) untuk temuan static review. Audit belum mencakup eksekusi PHP lint, import database aktual, uji koneksi PDO, pengujian browser, atau penetration test.
-
-Data penyakit dan solusi berasal dari dump historis dan belum divalidasi dokter hewan. Jangan gunakan aplikasi untuk menentukan pengobatan atau menggantikan pemeriksaan dokter hewan.
-
-## Provenance
-
-Arsip asli berada di `legacy/SistemPakarBebek-original.zip`; hasil ekstraksi ada di `legacy/SistemPakarBebek/`. Keduanya tidak diubah oleh modernisasi. Lihat `legacy/IMPORT-NOTE.md`.
+**Author: Ceng Afit Afrizal**
