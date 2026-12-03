@@ -1,6 +1,6 @@
 # Sistem Pakar Penyakit Bebek
 
-Project kuliah untuk mencocokkan gejala bebek dengan daftar penyakit dan gejalanya. Versi lama disimpan terpisah, sementara versi modern ada di folder `modern/`.
+Project ini dibuat sebagai tugas akhir saat kuliah semester akhir. Versi awalnya memakai MySQL dan fiturnya masih dasar, fokus ke CRUD (tambah, lihat, ubah, dan hapus data) untuk data penyakit, gejala, dan relasinya. Versi lama disimpan terpisah; folder `modern/` berisi versi PHP yang sudah dirapikan dan dikembangkan lagi.
 
 **Author: Ceng Afit Afrizal**
 
