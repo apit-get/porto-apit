@@ -27,7 +27,8 @@ function require_login(): void { if(!user()) go('?r=login'); }
 function require_admin(): void { require_login(); if((user()['role']??'')!=='admin'){http_response_code(403);exit('Akses admin diperlukan.');} }
 function flash(string $msg): void { $_SESSION['flash']=$msg; }
 function take_flash(): string { $m=$_SESSION['flash']??''; unset($_SESSION['flash']); return $m; }
-// Global navigation and shared page shell. Add menu links here when adding routes.\nfunction layout(string $title,string $content): void {
+// Global navigation and shared page shell. Add menu links here when adding routes.
+function layout(string $title,string $content): void {
  $u=user(); $msg=take_flash();
  echo '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.e($title).' · Rental Console</title><link rel="stylesheet" href="assets/style.css"></head><body><header class="top"><a class="brand" href="?r=dashboard">RENTAL<span>CONSOLE</span></a>';
  if($u){echo '<nav><a href="?r=dashboard">Dashboard</a><a href="?r=units">Inventaris</a><a href="?r=unit-status">Status Sewa</a><a href="?r=customers">Penyewa</a><a href="?r=rentals">Transaksi</a>'.(($u['role']==='admin')?'<a href="?r=rates">Tarif</a><a href="?r=staff">Pengguna</a>':'').'</nav><div class="who">'.e($u['name']).' · <a href="?r=logout">Keluar</a></div>';}
