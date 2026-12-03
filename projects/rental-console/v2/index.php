@@ -102,9 +102,8 @@ if($r==='print'){
  $id=(int)($_GET['id']??0);$doc=($_GET['doc']??'invoice')==='receipt'?'receipt':'invoice';$q=$pdo->prepare("SELECT r.*,c.full_name,c.phone,c.address FROM rentals r JOIN customers c ON c.id=r.customer_id WHERE r.id=?");$q->execute([$id]);$x=$q->fetch();if(!$x){http_response_code(404);exit('Data tidak ditemukan');}
  $q=$pdo->prepare("SELECT ri.*,cu.asset_code,ct.type_name FROM rental_items ri JOIN console_units cu ON cu.id=ri.console_unit_id JOIN console_types ct ON ct.id=cu.console_type_id WHERE ri.rental_id=?");$q->execute([$id]);$items=$q->fetchAll();
  $payments=$pdo->prepare("SELECT * FROM payments WHERE rental_id=? ORDER BY id");$payments->execute([$id]);$pay=$payments->fetchAll();
- $b='<article class="paper"><div class="printbrand">RENTAL CONSOLE</div><h1>'.($doc==='receipt'?'BUKTI PEMBAYARAN':'INVOICE RENTAL').'</h1><p>No: '.e($x['rental_code']).'<br>Tanggal cetak: '.date('d-m-Y H:i').'</p><hr><b>Penyewa</b><p>'.e($x['full_name']).' · '.e($x['phone']).'<br>'.e($x['address']).'</p><p>Mulai: '.e($x['started_at']).'<br>Jatuh tempo: '.e($x['due_at']).'</p><table><tr><th>Console / Unit</th><th>Durasi</th><th>Tarif</th><th>Total</th></tr>';foreach($items as $it)$b.='<tr><td>'.e($it['type_name'].' / '.$it['asset_code']).'</td><td>'.(int)$it['quantity'].' '.e($it['billing_unit']==='day'?'hari':'jam').'</td><td>'.money($it['unit_rate']).'</td><td>'.money($it['line_total']).'</td></tr>';$b.='</table><div class="totals"><p>Subtotal <b>'.money($x['subtotal']).'</b></p><p>Deposit (jaminan) <b>'.money($x['deposit_amount']).'</b></p><p>Denda <b>'.money($x['late_fee']).'</b></p><p>Total tagihan <b>'.money($x['grand_total']).'</b></p><p>Total dibayar <b>'.money($x['amount_paid']).'</b></p><p>Sisa <b>'.money((float)$x['grand_total']-(float)$x['amount_paid']).'</b></p></div>';
- if($doc==='receipt'){$b.='<h3>Riwayat pembayaran</h3><table><tr><th>Waktu</th><th>Metode</th><th>Nominal</th></tr>';foreach($pay as $p)$b.='<tr><td>'.e($p['paid_at']).'</td><td>'.e($p['payment_method']).'</td><td>'.money($p['amount']).'</td></tr>';$b.='</table>';}
- $b.='<p class="center">Terima kasih telah menggunakan layanan kami.</p><button class="no-print" onclick="window.print()">Cetak dokumen</button></article>';page('Cetak dokumen',$b);
+ $b=require __DIR__.'/templates/print-document.php';
+ page('Cetak dokumen',$b);
 }
 
 if($r==='staff'){
