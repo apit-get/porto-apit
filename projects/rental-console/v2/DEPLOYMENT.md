@@ -11,7 +11,7 @@
 4. Atur `PRIVATE_UPLOAD_DIR` ke folder privat di luar document root, misalnya `C:/rental-private/identity`.
 5. Buat akun admin melalui terminal dari folder `v2`: `php bin/create-admin.php "Administrator" admin "Password-Kuat-Minimal-12"`. Ganti contoh password sebelum dipakai.
 6. Arahkan document root web server ke folder `v2`; jangan publikasikan folder privat.
-7. Tampilan invoice dan struk berada pada rute cetak aplikasi.
+7. Template invoice dan struk terpisah dan dapat diedit di `templates/print-document.php`; rute cetak aplikasi memakai template tersebut.
 
 ## Catatan
 - Seed hanya menambahkan tarif untuk tipe yang belum memiliki tarif aktif. Periksa tarif terlebih dahulu bila database sudah dipakai.
