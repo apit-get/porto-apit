@@ -12,6 +12,7 @@ Route::middleware('auth')->group(function(){
     Route::get('/unit-status',[UnitStatusController::class,'index'])->name('unit-status');
     Route::get('/customers',[CustomerController::class,'index'])->name('customers.index');
     Route::post('/customers',[CustomerController::class,'store'])->name('customers.store');
+    Route::get('/customers/{id}/identity-photo',[CustomerController::class,'identityPhoto'])->whereNumber('id')->name('customers.identity-photo');
     Route::get('/rates',[RateController::class,'index'])->name('rates.index');
     Route::post('/rates',[RateController::class,'store'])->name('rates.store');
     Route::get('/staff',[StaffController::class,'index'])->name('staff.index');
