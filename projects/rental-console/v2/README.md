@@ -1,52 +1,40 @@
 # Rental Console V2
 
-Aplikasi rental berbasis PHP 8.1+ dan MySQL/MariaDB untuk operasional rental console. Aplikasi memerlukan server PHP; GitHub Pages hanya melayani situs statis.
+Aplikasi rental console berbasis PHP 8.1+ dan MySQL/MariaDB. Perlu server PHP; GitHub Pages tidak menjalankan PHP.
 
-## Peta file untuk pengeditan
+**Author: Ceng Afit Afrizal**
 
-- `index.php`: entry point dan daftar route handler yang dimuat.
-- `bootstrap.php`: konfigurasi, koneksi PDO, session, helper umum, dan navigasi. Tambahkan tautan menu di fungsi `layout()`.
-- `routes/auth.php`: login/logout. File ini dimuat sebelum pemeriksaan login.
-- `routes/dashboard.php`: kartu ringkasan dan grafik dashboard.
-- `routes/units.php`: inventaris unit.
-- `routes/unit-status.php`: ketersediaan unit dan filter status.
-- `routes/customers.php`: registrasi dan daftar penyewa.
-- `routes/identity-photo.php`: akses foto identitas khusus admin.
-- `routes/rates.php`: pengaturan tarif.
-- `routes/new-rental.php`: pembuatan rental, penguncian unit, dan pemilihan tarif.
-- `routes/rentals.php`: daftar transaksi.
-- `routes/rental.php`: detail, pembayaran, dan pengembalian rental.
-- `routes/print.php`: pengambilan data untuk dokumen cetak.
-- `routes/staff.php`: pengelolaan akun staf/admin.
-- `templates/print-document.php`: tampilan invoice dan bukti pembayaran; aman diedit untuk mengubah label atau tata letak.
-- `assets/style.css`: gaya tampilan, grafik, status unit, layout responsif, dan cetak.
-- `database/schema.sql`: struktur tabel dan master roles/console types.
-- `database/seed_dummy.sql`: tarif contoh development.
-- `bin/create-admin.php`: membuat admin melalui CLI dengan hash password PHP.
-- `config.example.php`: contoh konfigurasi aplikasi; salin ke `config.php` untuk instalasi lokal.
-- `.htaccess`: aturan perlindungan file untuk Apache.
+## Peta file
+- `index.php`: halaman awal dan daftar route.
+- `bootstrap.php`: koneksi database, session, helper, dan navigasi.
+- `routes/`: proses login, dashboard, unit, penyewa, tarif, rental, pembayaran, cetak, dan staf.
+- `templates/print-document.php`: tampilan invoice dan bukti pembayaran.
+- `assets/style.css`: tampilan aplikasi dan cetak.
+- `database/schema.sql`: tabel dan data master roles/console types.
+- `database/seed_dummy.sql`: tarif contoh untuk development.
+- `bin/create-admin.php`: membuat admin dengan hash password.
+- `config.example.php`: contoh pengaturan aplikasi.
+- `.htaccess`: aturan perlindungan file Apache.
 
-Setiap route handler menerima variabel bersama dari `index.php` dan `bootstrap.php`, termasuk `$pdo`, `$r`, `$config`, serta helper `e()`, `money()`, dan `page()`. Saat menambah route, buat file di `routes/`, lalu daftarkan nama filenya pada daftar route di `index.php`. Tambahkan tautan navigasi melalui `bootstrap.php`.
+Route baru dibuat di folder `routes/`, lalu didaftarkan di `index.php`. Untuk menambah menu, atur navigasi di `bootstrap.php`. Tiap route memakai koneksi dan helper dari `bootstrap.php`.
 
 ## Instalasi singkat
-
 1. Import `database/schema.sql` ke MySQL/MariaDB.
-2. Untuk tarif contoh development, import `database/seed_dummy.sql` setelah schema.
-3. Salin `config.example.php` ke `config.php`, lalu atur koneksi database dan direktori identitas privat.
-4. Buat admin dengan `php bin/create-admin.php "Nama Admin" admin "Password-kuat-anda"`.
-5. Jalankan lewat server PHP dengan PDO MySQL dan Fileinfo.
+2. Import `database/seed_dummy.sql` untuk tarif contoh development.
+3. Salin `config.example.php` menjadi `config.php`, lalu atur database dan folder privat untuk foto identitas.
+4. Buat akun admin: `php bin/create-admin.php "Nama Admin" admin "Password-kuat-anda"`.
+5. Jalankan dengan server PHP yang punya PDO MySQL dan Fileinfo.
 
-Lihat [DEPLOYMENT.md](DEPLOYMENT.md) untuk langkah lengkap. Tarif seed contoh adalah Rp5.000/jam dan Rp60.000 per blok 24 jam. Seed tidak membuat data transaksi demo.
+Lihat `DEPLOYMENT.md` untuk panduan lengkap. Tarif contoh: Rp5.000 per jam dan Rp60.000 per blok 24 jam. Seed ini hanya menyiapkan tarif, bukan transaksi demo.
 
-## Catatan bisnis dan operasional
+## Aturan dan catatan
+- Tarif harian dihitung per blok 24 jam.
+- Durasi yang melewati batas sewa dibulatkan ke atas sesuai satuan tarif.
+- Menu **Status Sewa** menunjukkan ketersediaan berdasarkan catatan rental.
+- Simpan foto identitas di luar folder publik. Jangan commit foto atau data pribadi sungguhan.
+- Prototipe ini belum menangani refund deposit, diskon, multi-item per rental, masa simpan data identitas, atau uji integrasi database. Tinjau keamanan dan operasional sebelum dipakai untuk transaksi nyata.
 
-- Durasi harian dihitung per blok 24 jam. Pengembalian yang melewati durasi sewa dibulatkan ke atas ke unit jam/hari yang dipakai.
-- Status pada menu **Status Sewa** mengikuti catatan rental dan ketersediaan inventaris.
-- Foto identitas harus disimpan di luar document root; jangan commit foto atau data pribadi nyata.
-- Prototipe belum mencakup refund deposit, pembatalan/refund, diskon, multi-item per rental, retensi identitas, dan pengujian integrasi database. Lakukan pengujian keamanan dan operasional sebelum penggunaan transaksi nyata.
+## Versi Laravel
+Versi Laravel 10 + Bootstrap ada di [v2-laravel](../v2-laravel/README.md).
 
-
-
-## Versi Laravel 10 + Bootstrap
-
-Versi backend Laravel dan tampilan Bootstrap tersedia di folder sibling `v2-laravel/`. Ikuti petunjuk instalasi pada [README Laravel](../v2-laravel/README.md). Versi PHP native ini tetap disimpan sebagai cadangan.
+**Author: Ceng Afit Afrizal**
