@@ -1,65 +1,53 @@
-# DBA Operations & Database Health Monitoring Lab
+# Lab Operasional DBA
 
-**Level:** Beginner | **Focus:** DBA | **Environment:** SQL Server + Oracle + Linux
+Lab pemula buat latihan cek database, kapasitas penyimpanan, backup, performa dasar, dan kondisi server. Contohnya memakai data simulasi dan query pemantauan read-only. Ini bahan belajar, bukan alat otomatisasi produksi.
 
-## Objective
-Build a repeatable DBA lab to check database availability, storage, backup history, basic performance indicators, and host resources. This is a learning project using synthetic data and read-only monitoring queries, not a production automation tool.
+**Author: Ceng Afit Afrizal**
 
-## Scope
-| Area | SQL Server | Oracle | Linux |
-|---|---|---|---|
-| Availability | Database state | Instance status | Host uptime |
-| Capacity | Data/log file size | Tablespace/datafile | Filesystem usage |
-| Backup | msdb backup history | RMAN report reference | Backup filesystem capacity |
-| Performance | Active requests and cached query stats | Session overview | CPU and memory |
+## Yang dipelajari
+- SQL Server: status database, ukuran file, backup, dan aktivitas query.
+- Oracle: status instance, tablespace, dan laporan RMAN.
+- Linux: uptime, CPU, memori, dan kapasitas disk.
 
-## Structure
-```text
-projects/dba-operations-lab/
-├── README.md
-├── docs/architecture.md
-├── docs/troubleshooting.md
-├── docs/evidence-checklist.md
-├── sqlserver/01_database_health.sql
-├── sqlserver/02_capacity_and_backup.sql
-├── sqlserver/03_activity_and_performance.sql
-├── oracle/01_instance_and_tablespace.sql
-├── oracle/02_rman_backup_check.md
-└── linux/health_check.sh
-```
+## Isi folder
+- `sqlserver/`: query untuk kesehatan database, kapasitas, backup, dan aktivitas.
+- `oracle/`: pemeriksaan instance dan tablespace.
+- `linux/`: script cek kondisi server.
+- `docs/`: arsitektur, checklist bukti, dan panduan troubleshooting.
 
-## Prerequisites
-- SQL Server Developer/Express and SSMS or Azure Data Studio.
-- Oracle lab (19c or compatible) and SQL Developer / SQL*Plus.
-- Linux VM or WSL.
-- Lab account with minimum read permissions.
+## Yang perlu disiapkan
+- SQL Server Developer/Express dengan SSMS atau Azure Data Studio.
+- Oracle lab 19c atau yang kompatibel, plus SQL Developer atau SQL*Plus.
+- Linux VM atau WSL.
+- Akun lab dengan hak baca seperlunya.
 
-## Implementation
-1. Read docs/architecture.md.
-2. Run SQL Server scripts in numeric order.
-3. Run Oracle checks using an account authorized to read the referenced views.
-4. Run linux/health_check.sh on Linux or WSL.
-5. Record real outputs using docs/evidence-checklist.md.
-6. Practice scenarios in docs/troubleshooting.md.
+## Mulai latihan
+1. Baca `docs/architecture.md`.
+2. Jalankan script SQL Server sesuai urutan nomornya.
+3. Jalankan pemeriksaan Oracle dengan akun yang punya hak baca yang dibutuhkan.
+4. Jalankan `linux/health_check.sh` di Linux atau WSL.
+5. Catat hasil yang benar-benar didapat di `docs/evidence-checklist.md`.
+6. Coba skenario di `docs/troubleshooting.md`.
 
-## Safety
-- Monitoring scripts are read-only; they do not repair or change database configuration.
-- Some SQL Server DMVs and Oracle V$/DBA_ views require elevated read permissions. Ask the lab administrator for minimum permissions; never grant broad production privileges just to run a query.
-- Backup records do not prove a backup is restorable. Restore tests belong in a disposable lab.
-- Never run restore, recovery, resize, kill-session, or delete commands against production as part of this exercise.
-- Linux script reads system metrics only. It does not stop services or delete files.
-- Sanitize hostnames, IPs, credentials, database identifiers, and business data before publishing evidence.
+## Catatan aman
+- Script pemantauan hanya membaca data, tidak mengubah konfigurasi.
+- Beberapa laporan butuh izin tambahan. Minta hak minimum yang diperlukan; jangan minta akses produksi yang berlebihan.
+- Riwayat backup belum membuktikan backup bisa dipulihkan. Uji restore hanya di lab terpisah.
+- Jangan jalankan perintah restore, recovery, resize, kill-session, atau delete di sistem produksi.
+- Samarkan hostname, IP, kredensial, nama database, dan data bisnis sebelum mempublikasikan bukti.
 
-## Success criteria
-- [ ] SQL Server database states and file sizes are understood.
-- [ ] SQL Server backup history is reviewed.
-- [ ] Active requests can be inspected.
-- [ ] Oracle instance and tablespace reports are generated (subject to permissions).
-- [ ] Linux CPU, memory, disk, uptime report is generated.
-- [ ] At least three troubleshooting records are documented.
-- [ ] Genuine, sanitized evidence is added to the portfolio.
+## Target latihan
+- [ ] Memahami status dan ukuran database SQL Server.
+- [ ] Memeriksa riwayat backup SQL Server.
+- [ ] Melihat aktivitas query.
+- [ ] Membuat laporan Oracle sesuai hak akses.
+- [ ] Membuat laporan CPU, memori, disk, dan uptime Linux.
+- [ ] Mencatat minimal tiga latihan troubleshooting.
+- [ ] Menambahkan bukti yang asli dan sudah disamarkan ke portfolio.
 
-## Portfolio summary
-Built a beginner DBA operations lab using SQL Server, Oracle Database, and Linux to practice database health checks, capacity monitoring, backup verification, basic performance inspection, and operational troubleshooting.
+## Ringkasan portfolio
+Lab ini dipakai untuk latihan pemeriksaan kesehatan database, kapasitas, backup, performa dasar, dan troubleshooting menggunakan SQL Server, Oracle, serta Linux.
 
-**Do not claim production implementation or measurable business impact unless you actually performed and measured it.**
+Jangan mengklaim project ini dipakai di produksi atau punya dampak bisnis tertentu kalau belum benar-benar dilakukan dan diukur.
+
+**Author: Ceng Afit Afrizal**
