@@ -39,6 +39,7 @@
                         <li class="nav-item"><a class="nav-link" href="{{ route('unit-status') }}">Status Sewa</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('customers.index') }}">Penyewa</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('rentals.index') }}">Transaksi</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('profile.password') }}">Ganti password</a></li>
 
                         @if(auth()->user()->role()->value('role_key') === 'admin')
                             <li class="nav-item"><a class="nav-link" href="{{ route('rates.index') }}">Tarif</a></li>

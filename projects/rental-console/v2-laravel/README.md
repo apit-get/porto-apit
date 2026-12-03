@@ -1,44 +1,45 @@
 # Rental Console — Laravel 10 + Bootstrap
 
-Versi Laravel ada di folder ini. Aplikasi PHP native versi sebelumnya tetap tersedia di `../v2/`; source dan cara menjalankannya terpisah.
+Aplikasi rental console untuk simulasi operasional lokal. Versi PHP native sebelumnya masih ada di `../v2/`.
 
 **Author: Ceng Afit Afrizal**
 
-## Yang dibutuhkan
-- PHP 8.1+ dengan PDO MySQL, OpenSSL, Mbstring, Fileinfo, Ctype, XML, Tokenizer, dan cURL.
+## Kebutuhan
+- PHP 8.1+ dengan ekstensi PDO MySQL, OpenSSL, Mbstring, Fileinfo, Ctype, XML, Tokenizer, cURL, dan ZIP.
 - Composer 2.
-- XAMPP untuk Apache/MariaDB.
-- Bootstrap 5.3.3 dimuat dari CDN.
-- Schema database dari `../v2/database/schema.sql`.
+- MySQL/MariaDB dari XAMPP.
+- Bootstrap 5.3.3 dan Chart.js dimuat dari CDN.
+- Schema dari `../v2/database/schema.sql`.
 
-## Setup di XAMPP
-1. Nyalakan MySQL/MariaDB di XAMPP. Buka terminal, masuk ke folder ini, lalu jalankan `composer install`.
-2. Salin `.env.example` menjadi `.env`. Sesuaikan `DB_HOST`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD`.
-3. Di phpMyAdmin, import `../v2/database/schema.sql`. Untuk tarif contoh, import juga `../v2/database/seed_dummy.sql`.
-4. Jalankan `php artisan db:seed` untuk membuat data demo. Seeder menyiapkan 200 akun, penyewa, unit, rental, item rental, dan audit log, plus 200 pembayaran. Akun admin demo dan password acak yang kuat ditampilkan di terminal saat akun dibuat.
-5. Atur `PRIVATE_UPLOAD_DIR` ke folder di luar web publik, misalnya `C:/rental-private/identity`, lalu buat foldernya.
-6. Buat kunci aplikasi dengan `php artisan key:generate`.
-7. Jalankan `php artisan serve --host=127.0.0.1 --port=8000`, lalu buka http://127.0.0.1:8000.
+## Setup singkat
+1. Nyalakan MySQL/MariaDB di XAMPP. Dari folder ini jalankan `composer install`.
+2. Salin `.env.example` menjadi `.env`. Atur koneksi database di `.env`.
+3. Buat database dan import `../v2/database/schema.sql`; untuk tarif contoh import juga `../v2/database/seed_dummy.sql`.
+4. Jalankan `php artisan key:generate`, lalu `php artisan db:seed` untuk mengisi data simulasi fiktif.
+5. Atur `PRIVATE_UPLOAD_DIR` ke folder privat di luar web root, misalnya `C:/rental-private/identity`.
+6. Jalankan `php artisan serve --host=127.0.0.1 --port=8000`, lalu buka http://127.0.0.1:8000.
 
-Apache tidak perlu dinyalakan untuk perintah `artisan serve`, tapi MySQL/MariaDB dari XAMPP harus aktif. Jangan arahkan DocumentRoot Apache ke folder utama project. Kalau ingin memakai Apache, arahkan VirtualHost ke folder `public/` dan izinkan `.htaccess`.
+Data demo berisi 200 akun, penyewa, unit, rental, item, audit log, dan pembayaran. Kredensial admin tampil di terminal saat akun pertama kali dibuat. Jika memakai Composer versi baru yang memblokir Laravel 10 karena advisori, opsi bypass hanya untuk simulasi development lokal; jangan pakai dependency itu untuk hosting publik atau data sungguhan.
 
-## Menu aplikasi
-Dashboard dengan ringkasan dan grafik, Inventaris, Status Sewa, Penyewa, Transaksi, Tarif (admin), dan Pengguna (admin). Di detail transaksi, staf bisa melihat pembayaran, proses pengembalian, invoice, dan bukti pembayaran.
+## Menu dan CRUD
+- Dashboard menampilkan line chart transaksi harian 30 hari terakhir, bar chart nilai rental harian, doughnut chart status rental, dan grafik kondisi console. Grafik mengambil data dari database dan responsif mengikuti ukuran Bootstrap.
+- Inventaris: tambah/ubah/nonaktifkan unit. Unit dengan rental aktif tidak dapat diubah; data unit lama dinonaktifkan, tidak dihapus.
+- Status Sewa: ringkasan ketersediaan unit yang dikelola dari Inventaris.
+- Penyewa: tambah/ubah/hapus jika belum punya transaksi. Foto identitas opsional dan file yang diunggah disimpan privat.
+- Transaksi: buat, lihat, ubah atau batalkan transaksi yang belum dibayar, catat pembayaran, proses pengembalian, cetak invoice dan bukti pembayaran. Pembayaran menjadi catatan permanen dan tidak dapat diedit/hapus agar saldo serta struk tetap konsisten.
+- Tarif: tambah/revisi tarif, ubah versi aktif, hapus tarif arsip yang belum pernah dipakai. Tarif yang dirujuk transaksi dipertahankan.
+- Pengguna: admin dapat membuat/mengubah/menonaktifkan akun dan reset password. Setiap pengguna bisa mengganti password sendiri melalui menu **Ganti password**.
+- Dashboard dan Status Sewa adalah halaman ringkasan/baca; master roles dan console types tetap sesuai schema.
 
-## File penting
-- `routes/web.php`: URL dan akses menu.
-- `database/seeders/RentalDemoSeeder.php`: data simulasi untuk development.
-- `app/Http/Controllers/`: proses tiap menu.
-- `app/Models/`: model data.
-- `resources/views/layouts/app.blade.php`: layout dan navigasi Bootstrap.
-- `resources/views/`: tampilan halaman; dokumen cetak ada di `print/document.blade.php`.
-- `config/`: pengaturan Laravel.
-- `.env`: pengaturan lokal; jangan commit file ini.
+## Struktur untuk diedit
+- `routes/web.php`: endpoint aplikasi.
+- `app/Http/Controllers/`: validasi dan alur CRUD.
+- `app/Support/Audit.php`: catatan perubahan.
+- `database/seeders/RentalDemoSeeder.php`: data simulasi development.
+- `resources/views/`: halaman Bootstrap; chart ada di dashboard dan dokumen cetak di `print/document.blade.php`.
+- `.env`: pengaturan lokal; jangan commit.
 
-## Catatan keamanan
-- Akun lama bisa dipakai kalau `password_hash`-nya cocok. Akun baru memakai Laravel Hash.
-- Foto identitas disimpan di folder privat. Pakai placeholder atau data fiktif untuk development, bukan foto KTP sungguhan.
-- Form memakai CSRF. Upload foto dibatasi JPG/PNG maksimal 2 MB. Pembuatan rental mengunci unit dalam transaksi, dan pembayaran dibatasi saldo tersisa.
-- Sebelum menyimpan data sungguhan, siapkan HTTPS dan backup, lalu cek ulang hak akses pengguna.
+## Keamanan
+Gunakan hanya data fiktif untuk simulasi. Foto identitas disimpan privat dan jangan gunakan foto KTP nyata. Sebelum memakai data sungguhan atau hosting publik, gunakan framework/dependency yang masih didukung, HTTPS, backup, dan tinjau hak akses.
 
 **Author: Ceng Afit Afrizal**
