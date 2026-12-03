@@ -12,6 +12,7 @@
             </select>
             <button class="btn btn-outline-primary">Tampilkan</button>
         </form>
+        <a class="btn btn-outline-primary" href="{{ route('unit-status') }}">Cek Rental Status</a>
         <a class="btn btn-success" href="{{ route('rentals.create') }}">+ Rental baru</a>
     </div>
 </div>

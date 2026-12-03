@@ -28,7 +28,7 @@ Data demo berisi 200 akun, penyewa, unit, rental, item, audit log, dan pembayara
 - Penyewa: tambah/ubah/hapus jika belum punya transaksi. Foto identitas opsional dan file yang diunggah disimpan privat.
 - Transaksi: buat, lihat, ubah atau batalkan transaksi yang belum dibayar, catat pembayaran, proses pengembalian, cetak invoice dan bukti pembayaran. Pembayaran menjadi catatan permanen dan tidak dapat diedit/hapus agar saldo serta struk tetap konsisten.
 - Tarif: tambah/revisi tarif, ubah versi aktif, hapus tarif arsip yang belum pernah dipakai. Tarif yang dirujuk transaksi dipertahankan.
-- Pengguna: admin dapat membuat/mengubah/menonaktifkan akun dan reset password. Setiap pengguna bisa mengganti password sendiri melalui menu **Ganti password**.
+- Pengguna: admin dapat membuat/mengubah/menonaktifkan akun dan reset password. Setiap pengguna bisa mengganti password sendiri melalui menu **Ganti password**. Link **Lupa password?** memperbarui `users.password_hash` lewat Laravel setelah kode `RENTAL_PASSWORD_RESET_KEY` yang privat di `.env` cocok. Isi kode acak yang kuat di `.env`; jangan gunakan pada hosting publik tanpa mekanisme verifikasi pengguna.
 - Semua tabel daftar utama menyediakan sortir asc/desc per field dan pilihan 25, 50, 100, atau 200 baris per halaman. Dashboard dan Status Sewa adalah halaman ringkasan/baca; master roles dan console types tetap sesuai schema.
 
 ## Struktur untuk diedit

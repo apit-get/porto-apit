@@ -78,7 +78,7 @@
     </main>
 
     <footer class="text-center text-secondary small py-4">
-        Rental Console · Laravel 10 · Simpan identitas secara privat.
+        Rental Console · Bootstrap & Laravel Demo · SQL CRUD by Ceng Afit Afrizal™️
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

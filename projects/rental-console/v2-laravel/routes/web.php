@@ -1,9 +1,11 @@
 <?php
 // Named routes map forms to guarded CRUD and rental actions.
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\{AuthController,DashboardController,UnitController,UnitStatusController,CustomerController,RateController,StaffController,RentalController,PrintController,ProfileController};
+use App\Http\Controllers\{AuthController,DashboardController,UnitController,UnitStatusController,CustomerController,RateController,StaffController,RentalController,PrintController,ProfileController,PasswordResetController};
 
 Route::middleware('guest')->group(function () {
+    Route::get('/password/reset', [PasswordResetController::class, 'form'])->name('password.reset.form');
+    Route::post('/password/reset', [PasswordResetController::class, 'reset'])->middleware('throttle:3,1')->name('password.reset.submit');
     Route::get('/login', [AuthController::class, 'form'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login')->name('login.submit');
 });
