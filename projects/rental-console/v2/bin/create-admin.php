@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+// CLI-only admin creator. Passwords are hashed with PHP's password_hash().
 if(PHP_SAPI!=='cli'){http_response_code(404);exit;}
 require dirname(__DIR__).'/bootstrap.php';
 $name=$argv[1]??'';$username=$argv[2]??'';$password=$argv[3]??'';
