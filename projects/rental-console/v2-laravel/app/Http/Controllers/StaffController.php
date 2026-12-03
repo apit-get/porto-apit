@@ -17,14 +17,19 @@ class StaffController extends Controller
         abort_unless(auth()->user()->role()->value('role_key') === 'admin', 403);
     }
 
-    public function index()
+    public function index(Request $request)
     {
         $this->admin();
+        $listing = \App\Support\TableListing::resolve($request, [
+            'full_name' => 'u.full_name', 'username' => 'u.username', 'email' => 'u.email',
+            'role_name' => 'r.role_name', 'is_active' => 'u.is_active', 'last_login_at' => 'u.last_login_at',
+        ], 'full_name');
         $users = DB::table('users as u')->join('roles as r', 'r.id', '=', 'u.role_id')
-            ->orderByDesc('u.id')->paginate(20, ['u.*', 'r.role_name']);
+            ->orderBy($listing['column'], $listing['direction'])
+            ->paginate($listing['perPage'], ['u.*', 'r.role_name'])->withQueryString();
         $roles = DB::table('roles')->get();
 
-        return view('staff.index', compact('users', 'roles'));
+        return view('staff.index', compact('users', 'roles', 'listing'));
     }
 
     public function store(Request $request)

@@ -20,6 +20,7 @@
 </div>
 @endif
 <div class="card p-4">
+    @include('components.table-controls', ['listing' => $listing, 'sortOptions' => ['asset_code'=>'Kode aset','type_name'=>'Jenis console','condition_status'=>'Kondisi','availability_status'=>'Status','serial_number'=>'Serial','purchase_date'=>'Tanggal beli']])
     <div class="table-responsive">
         <table class="table align-middle">
             <thead><tr><th>Aset</th><th>Jenis</th><th>Kondisi</th><th>Status</th><th>Serial</th>@if(auth()->user()->role()->value('role_key') === 'admin')<th>Aksi</th>@endif</tr></thead>

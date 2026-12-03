@@ -16,6 +16,7 @@
     </form>
 </div>
 <div class="card p-4">
+    @include('components.table-controls', ['listing' => $listing, 'sortOptions' => ['full_name'=>'Nama','username'=>'Username','email'=>'Email','role_name'=>'Role','is_active'=>'Status aktif','last_login_at'=>'Login terakhir']])
     <div class="table-responsive">
         <table class="table align-middle">
             <thead><tr><th>Nama</th><th>Username</th><th>Role</th><th>Aktif</th><th>Login terakhir</th><th>Aksi</th></tr></thead>

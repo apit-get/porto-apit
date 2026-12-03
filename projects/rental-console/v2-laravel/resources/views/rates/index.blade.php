@@ -16,6 +16,7 @@
 </div>
 <div class="card p-4">
     <p class="text-secondary">Riwayat tarif tetap ditampilkan. Tarif yang sudah dipakai transaksi tidak dapat dihapus; rincian transaksi menyimpan snapshot harga.</p>
+    @include('components.table-controls', ['listing' => $listing, 'sortOptions' => ['type_name'=>'Jenis console','hourly_rate'=>'Tarif per jam','daily_rate'=>'Tarif per 24 jam','late_hourly_rate'=>'Denda per jam','deposit_amount'=>'Deposit','effective_from'=>'Berlaku mulai','effective_until'=>'Berlaku sampai','is_active'=>'Status']])
     <div class="table-responsive">
         <table class="table align-middle">
             <thead><tr><th>Console</th><th>Tarif/jam</th><th>Tarif/24 jam</th><th>Denda/jam</th><th>Deposit</th><th>Masa berlaku</th><th>Status</th><th>Aksi</th></tr></thead>
@@ -53,5 +54,6 @@
             </tbody>
         </table>
     </div>
+    {{ $rates->links() }}
 </div>
 @endsection

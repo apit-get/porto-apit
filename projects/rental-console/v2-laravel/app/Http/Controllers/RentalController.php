@@ -11,11 +11,17 @@ use Illuminate\Validation\ValidationException;
 
 class RentalController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        $listing = \App\Support\TableListing::resolve($request, [
+            'rental_code' => 'r.rental_code', 'full_name' => 'c.full_name',
+            'started_at' => 'r.started_at', 'due_at' => 'r.due_at',
+            'rental_status' => 'r.rental_status', 'grand_total' => 'r.grand_total',
+        ], 'started_at');
         $rentals = DB::table('rentals as r')->join('customers as c', 'c.id', '=', 'r.customer_id')
-            ->orderByDesc('r.id')->paginate(20, ['r.*', 'c.full_name']);
-        return view('rentals.index', compact('rentals'));
+            ->orderBy($listing['column'], $listing['direction'])
+            ->paginate($listing['perPage'], ['r.*', 'c.full_name'])->withQueryString();
+        return view('rentals.index', compact('rentals', 'listing'));
     }
 
     public function create()

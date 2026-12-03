@@ -11,10 +11,15 @@ use Illuminate\Validation\Rule;
 
 class CustomerController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $customers = DB::table('customers')->orderByDesc('id')->paginate(20);
-        return view('customers.index', compact('customers'));
+        $listing = \App\Support\TableListing::resolve($request, [
+            'customer_code' => 'customer_code', 'full_name' => 'full_name',
+            'phone' => 'phone', 'email' => 'email', 'created_at' => 'created_at',
+        ], 'full_name');
+        $customers = DB::table('customers')->orderBy($listing['column'], $listing['direction'])
+            ->paginate($listing['perPage'])->withQueryString();
+        return view('customers.index', compact('customers', 'listing'));
     }
 
     public function identityPhoto(int $id)

@@ -2,9 +2,18 @@
 @extends('layouts.app')
 @section('title', 'Dashboard')
 @section('content')
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
     <div><div class="text-success small fw-bold">CONTROL CENTER</div><h1 class="h2">Dashboard operasional</h1><p class="text-secondary mb-0">Pantau unit, penyewa, transaksi, dan kondisi console.</p></div>
-    <a class="btn btn-success" href="{{ route('rentals.create') }}">+ Rental baru</a>
+    <div class="d-flex flex-wrap gap-2">
+        <form method="get" action="{{ route('dashboard') }}" class="d-flex flex-wrap align-items-center gap-2">
+            <label for="chart-period" class="form-label mb-0">Periode grafik</label>
+            <select class="form-select" id="chart-period" name="period">
+                @foreach($periodOptions as $days => $label)<option value="{{ $days }}" @selected($period === $days)>{{ $label }}</option>@endforeach
+            </select>
+            <button class="btn btn-outline-primary">Tampilkan</button>
+        </form>
+        <a class="btn btn-success" href="{{ route('rentals.create') }}">+ Rental baru</a>
+    </div>
 </div>
 
 <div class="row g-3 mb-3">
@@ -13,8 +22,8 @@
         ['Unit tersedia', $stats['available']],
         ['Sedang disewa', $stats['active']],
         ['Total penyewa', $stats['customers']],
-        ['Rental · 30 hari', $stats['month_rentals']],
-        ['Nilai rental · 30 hari', 'Rp '.number_format($stats['month_revenue'],0,',','.')],
+        ['Rental · '.$periodLabel, $stats['period_rentals']],
+        ['Nilai rental · '.$periodLabel, 'Rp '.number_format($stats['period_revenue'],0,',','.')],
     ] as [$label, $value])
         <div class="col-6 col-xl-2"><div class="card p-3 h-100"><small class="text-secondary">{{ $label }}</small><div class="h3 mb-0 mt-2">{{ $value }}</div></div></div>
     @endforeach
@@ -23,8 +32,8 @@
 <div class="row g-3 mb-3">
     <div class="col-12 col-xl-8">
         <div class="card p-4 h-100">
-            <h2 class="h5">Jumlah rental per hari · 30 hari terakhir</h2>
-            <div class="chart-wrap"><canvas id="rentalTrendChart" aria-label="Grafik jumlah rental per hari selama 30 hari terakhir" role="img"></canvas></div>
+            <h2 class="h5">Jumlah rental · {{ $periodLabel }}</h2>
+            <div class="chart-wrap"><canvas id="rentalTrendChart" aria-label="Grafik jumlah rental selama {{ $periodLabel }}" role="img"></canvas></div>
         </div>
     </div>
     <div class="col-12 col-xl-4">
@@ -38,8 +47,8 @@
 <div class="row g-3 mb-3">
     <div class="col-12 col-xl-8">
         <div class="card p-4 h-100">
-            <h2 class="h5">Nilai rental per hari · 30 hari terakhir</h2>
-            <div class="chart-wrap"><canvas id="rentalRevenueChart" aria-label="Grafik nilai rental per hari selama 30 hari terakhir" role="img"></canvas></div>
+            <h2 class="h5">Nilai rental · {{ $periodLabel }}</h2>
+            <div class="chart-wrap"><canvas id="rentalRevenueChart" aria-label="Grafik nilai rental selama {{ $periodLabel }}" role="img"></canvas></div>
         </div>
     </div>
     <div class="col-12 col-xl-4">
@@ -79,7 +88,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    const labels = @json($chartLabels, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT);
+    const labels = @json($bucketLabels, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT);
     const rentalCounts = @json($dailyCounts, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT);
     const revenue = @json($dailyRevenue, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT);
     const statusKeys = @json($statusChartKeys);

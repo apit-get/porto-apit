@@ -14,9 +14,10 @@
 <div class="card p-4">
     <div class="d-flex flex-wrap gap-2 mb-3">
         @foreach(['all'=>'Semua','rented'=>'Sedang disewa','available'=>'Belum disewa','maintenance'=>'Perawatan','inactive'=>'Nonaktif'] as $key=>$label)
-            <a class="btn btn-sm {{ $filter === $key ? 'btn-success' : 'btn-outline-secondary' }}" href="{{ route('unit-status', ['status'=>$key]) }}">{{ $label }}</a>
+            <a class="btn btn-sm {{ $filter === $key ? 'btn-success' : 'btn-outline-secondary' }}" href="{{ route('unit-status', array_merge(request()->query(), ['status'=>$key, 'page'=>1])) }}">{{ $label }}</a>
         @endforeach
     </div>
+    @include('components.table-controls', ['listing' => $listing, 'sortOptions' => ['asset_code'=>'Kode unit','type_name'=>'Jenis console','condition_status'=>'Kondisi','availability_status'=>'Status','customer_name'=>'Nama penyewa','due_at'=>'Jatuh tempo']])
     <div class="table-responsive">
         <table class="table">
             <thead><tr><th>Kode unit</th><th>Console</th><th>Kondisi</th><th>Status</th><th>Penyewa/transaksi</th><th>Jatuh tempo</th></tr></thead>
@@ -34,5 +35,6 @@
             </tbody>
         </table>
     </div>
+    {{ $units->links() }}
 </div>
 @endsection

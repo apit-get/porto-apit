@@ -14,14 +14,20 @@ class UnitController extends Controller
         abort_unless(auth()->user()->role()->value('role_key') === 'admin', 403);
     }
 
-    public function index()
+    public function index(Request $request)
     {
+        $listing = \App\Support\TableListing::resolve($request, [
+            'asset_code' => 'u.asset_code', 'type_name' => 't.type_name',
+            'condition_status' => 'u.condition_status', 'availability_status' => 'u.availability_status',
+            'serial_number' => 'u.serial_number', 'purchase_date' => 'u.purchase_date',
+        ], 'asset_code');
         $units = DB::table('console_units as u')
             ->join('console_types as t', 't.id', '=', 'u.console_type_id')
-            ->orderByDesc('u.id')->paginate(25, ['u.*', 't.type_name']);
+            ->orderBy($listing['column'], $listing['direction'])
+            ->paginate($listing['perPage'], ['u.*', 't.type_name'])->withQueryString();
         $types = DB::table('console_types')->where('is_active', 1)->orderBy('type_name')->get();
 
-        return view('units.index', compact('units', 'types'));
+        return view('units.index', compact('units', 'types', 'listing'));
     }
 
     public function store(Request $request)

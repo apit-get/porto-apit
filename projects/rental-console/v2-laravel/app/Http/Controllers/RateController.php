@@ -14,15 +14,21 @@ class RateController extends Controller
         abort_unless(auth()->user()->role()->value('role_key') === 'admin', 403);
     }
 
-    public function index()
+    public function index(Request $request)
     {
         $this->admin();
+        $listing = \App\Support\TableListing::resolve($request, [
+            'type_name' => 't.type_name', 'hourly_rate' => 'rc.hourly_rate',
+            'daily_rate' => 'rc.daily_rate', 'late_hourly_rate' => 'rc.late_hourly_rate',
+            'deposit_amount' => 'rc.deposit_amount', 'effective_from' => 'rc.effective_from',
+            'effective_until' => 'rc.effective_until', 'is_active' => 'rc.is_active',
+        ], 'effective_from', 25);
         $types = DB::table('console_types')->where('is_active', 1)->orderBy('type_name')->get();
         $rates = DB::table('rate_cards as rc')->join('console_types as t', 't.id', '=', 'rc.console_type_id')
-            ->orderByDesc('rc.effective_from')->orderBy('t.type_name')
-            ->get(['rc.*', 't.type_name']);
+            ->orderBy($listing['column'], $listing['direction'])
+            ->paginate($listing['perPage'], ['rc.*', 't.type_name'])->withQueryString();
 
-        return view('rates.index', compact('types', 'rates'));
+        return view('rates.index', compact('types', 'rates', 'listing'));
     }
 
     private function validatedRates(Request $request): array

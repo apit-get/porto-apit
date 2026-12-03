@@ -18,6 +18,7 @@
     </form>
 </div>
 <div class="card p-4">
+    @include('components.table-controls', ['listing' => $listing, 'sortOptions' => ['customer_code'=>'Kode penyewa','full_name'=>'Nama','phone'=>'Telepon','email'=>'Email','created_at'=>'Tanggal daftar']])
     <div class="table-responsive">
         <table class="table align-middle">
             <thead><tr><th>Kode</th><th>Nama</th><th>Telepon</th><th>Email</th><th>Identitas</th><th>Terdaftar</th><th>Aksi</th></tr></thead>
