@@ -5,11 +5,13 @@
 <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
     <div><div class="text-success small fw-bold">CONTROL CENTER</div><h1 class="h2">Dashboard operasional</h1><p class="text-secondary mb-0">Pantau unit, penyewa, transaksi, dan kondisi console.</p></div>
     <div class="d-flex flex-wrap gap-2 align-items-center">
-        <form method="get" action="{{ route('dashboard') }}" class="d-flex flex-wrap align-items-center gap-2 mb-0">
-            <label for="chart-period" class="form-label mb-0">Periode grafik</label>
-            <select class="form-select" id="chart-period" name="period">
-                @foreach($periodOptions as $days => $label)<option value="{{ $days }}" @selected($period === $days)>{{ $label }}</option>@endforeach
-            </select>
+        <form method="get" action="{{ route('dashboard') }}" class="d-flex flex-wrap align-items-end gap-2 mb-0">
+            <div>
+                <label for="chart-period" class="form-label mb-1">Periode grafik</label>
+                <select class="form-select" style="width: 150px" id="chart-period" name="period">
+                    @foreach($periodOptions as $days => $label)<option value="{{ $days }}" @selected($period === $days)>{{ $label }}</option>@endforeach
+                </select>
+            </div>
             <button class="btn btn-outline-primary">Tampilkan</button>
         </form>
         <a class="btn btn-outline-primary fw-bold d-inline-flex align-items-center justify-content-center text-center text-nowrap" href="{{ route('unit-status') }}">Cek Rental Status</a>
