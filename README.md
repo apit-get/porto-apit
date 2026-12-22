@@ -5,7 +5,7 @@ Hai! Ini website portfolio yang nunjukin pengalaman di bidang IT Infrastructure,
 **Author: Ceng Afit Afrizal**
 
 ## Lihat website
-https://apit-get.github.io/ceng-afit-afrizal/
+https://apit-get.github.io/porto-apit/
 
 ## Isi repo
 - `index.html`: halaman utama.
